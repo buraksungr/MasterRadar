@@ -14,8 +14,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
-  <!-- Sarı Dairesel Minimal PWA İkonu -->
-  <link id="favicon-link" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%2311131A'/%3E%3Ccircle cx='256' cy='256' r='164' fill='%23F7D560'/%3E%3Cpath d='M256 178l84 38-84 38-84-38 84-38zm-52 58v42c0 15 23 28 52 28s52-13 52-28v-42l-52 24-52-24z' fill='%2311131A'/%3E%3C/svg%3E" />
+  <!-- Pastel Sarı Dairesel Minimal PWA İkonu -->
+  <link id="favicon-link" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' fill='%23FFFFFF'/%3E%3Ccircle cx='256' cy='256' r='128' fill='%23FDE68A'/%3E%3C/svg%3E" />
   <link id="apple-icon-link" rel="apple-touch-icon" href="" />
 
   <style>
@@ -42,7 +42,7 @@
       --orange-soft: rgba(217, 119, 6, 0.13);
       --red: #E11D48;
       --red-soft: rgba(225, 29, 72, 0.11);
-      --yellow-dot: #F7D560;
+      --yellow-dot: #FDE68A;
 
       /* Floating Dock & Sheet */
       --dock-bg: rgba(215, 226, 252, 0.68);
@@ -160,11 +160,10 @@
     .circle-btn:active { transform: scale(0.94); }
 
     .yellow-dot-badge {
-      width: 18px;
-      height: 18px;
+      width: 22px;
+      height: 22px;
       border-radius: 50%;
       background: var(--yellow-dot);
-      box-shadow: 0 0 0 4px rgba(247, 213, 96, 0.28);
     }
 
     .brand-name {
@@ -1695,26 +1694,17 @@
   </div>
 
   <script>
-    // 1. Sarı Dairesel iOS Ana Ekran İkonu (Canvas PNG)
+    // 1. Pastel Sarı Dairesel iOS Ana Ekran İkonu (Canvas PNG)
     (function buildAppleIcon() {
       try {
         const c = document.createElement('canvas');
         c.width = 512; c.height = 512;
         const ctx = c.getContext('2d');
-        ctx.fillStyle = '#11131A';
+        ctx.fillStyle = '#FFFFFF';
         ctx.fillRect(0, 0, 512, 512);
         ctx.beginPath();
-        ctx.arc(256, 256, 168, 0, Math.PI * 2);
-        ctx.fillStyle = '#F7D560';
-        ctx.fill();
-        ctx.fillStyle = '#11131A';
-        ctx.beginPath();
-        ctx.moveTo(256, 178); ctx.lineTo(340, 216); ctx.lineTo(256, 254); ctx.lineTo(172, 216); ctx.closePath();
-        ctx.fill();
-        ctx.beginPath();
-        ctx.moveTo(204, 236); ctx.lineTo(204, 278);
-        ctx.quadraticCurveTo(256, 308, 308, 278);
-        ctx.lineTo(308, 236); ctx.lineTo(256, 260); ctx.closePath();
+        ctx.arc(256, 256, 128, 0, Math.PI * 2);
+        ctx.fillStyle = '#FDE68A';
         ctx.fill();
         document.getElementById('apple-icon-link').href = c.toDataURL('image/png');
       } catch (e) {}

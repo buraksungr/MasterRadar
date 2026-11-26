@@ -1,0 +1,2926 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" id="meta-apple-status" />
+  <meta name="apple-mobile-web-app-title" content="MasterRadar" />
+  <meta name="theme-color" content="#F4F6FC" id="meta-theme-color" />
+  <title>MasterRadar — İtalya 2027/28</title>
+
+  <!-- Google Font: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Sarı Dairesel Minimal PWA İkonu -->
+  <link id="favicon-link" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%2311131A'/%3E%3Ccircle cx='256' cy='256' r='164' fill='%23F7D560'/%3E%3Cpath d='M256 178l84 38-84 38-84-38 84-38zm-52 58v42c0 15 23 28 52 28s52-13 52-28v-42l-52 24-52-24z' fill='%2311131A'/%3E%3C/svg%3E" />
+  <link id="apple-icon-link" rel="apple-touch-icon" href="" />
+
+  <style>
+    :root {
+      /* Fluentify Airy Light Palette */
+      --bg: #F4F6FC;
+      --surface: #FFFFFF;
+      --surface-soft: #EEF2FC;
+      --periwinkle: #C7D6FA;
+      --periwinkle-soft: #D9E4FD;
+      --royal: #2B5BF5;
+      --royal-hover: #1E4CE0;
+      --text: #11131A;
+      --text-2: #6B7280;
+      --text-3: #9CA3AF;
+      --border: rgba(17, 19, 26, 0.06);
+      --shadow: 0 10px 28px rgba(43, 91, 245, 0.06);
+      --shadow-sm: 0 4px 14px rgba(17, 19, 26, 0.04);
+
+      /* Status Colors */
+      --green: #16A34A;
+      --green-soft: rgba(22, 163, 74, 0.12);
+      --orange: #D97706;
+      --orange-soft: rgba(217, 119, 6, 0.13);
+      --red: #E11D48;
+      --red-soft: rgba(225, 29, 72, 0.11);
+      --yellow-dot: #F7D560;
+
+      /* Floating Dock & Sheet */
+      --dock-bg: rgba(215, 226, 252, 0.68);
+      --dock-border: rgba(255, 255, 255, 0.72);
+      --dock-inactive: rgba(125, 146, 205, 0.28);
+      --dock-active-bg: #11131A;
+      --dock-active-fg: #FFFFFF;
+      --sheet-bg: #F4F6FC;
+      --sheet-card: #FFFFFF;
+      --stripe-color: rgba(43, 91, 245, 0.075);
+
+      --radius-xl: 26px;
+      --radius-lg: 20px;
+      --radius-md: 16px;
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    [data-theme="dark"] {
+      --bg: #0D1017;
+      --surface: #161B26;
+      --surface-soft: #1E2536;
+      --periwinkle: #23325A;
+      --periwinkle-soft: #1D2948;
+      --royal: #3B6BFF;
+      --royal-hover: #2B5BF5;
+      --text: #F5F7FF;
+      --text-2: #94A3B8;
+      --text-3: #64748B;
+      --border: rgba(255, 255, 255, 0.07);
+      --shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+      --shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.25);
+
+      --green: #34D399;
+      --green-soft: rgba(52, 211, 153, 0.14);
+      --orange: #FBBF24;
+      --orange-soft: rgba(251, 191, 36, 0.14);
+      --red: #FB7185;
+      --red-soft: rgba(251, 113, 133, 0.14);
+
+      --dock-bg: rgba(24, 30, 44, 0.78);
+      --dock-border: rgba(255, 255, 255, 0.12);
+      --dock-inactive: rgba(255, 255, 255, 0.08);
+      --dock-active-bg: #FFFFFF;
+      --dock-active-fg: #11131A;
+      --sheet-bg: #111520;
+      --sheet-card: #1A202E;
+      --stripe-color: rgba(59, 107, 255, 0.11);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      font-variant-numeric: tabular-nums;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* Fluentify Top-Left Soft Periwinkle Radial Glow */
+    body {
+      background-image: radial-gradient(circle at 18% -4%, #A7BBFA 0%, #DCE5FD 26%, rgba(244, 246, 252, 0) 60%);
+      background-repeat: no-repeat;
+      background-size: 100% 420px;
+      padding-top: calc(var(--safe-top) + 14px);
+      padding-bottom: calc(var(--safe-bottom) + 114px);
+    }
+
+    [data-theme="dark"] body {
+      background-image: radial-gradient(circle at 18% -4%, rgba(43, 91, 245, 0.36) 0%, rgba(43, 91, 245, 0.12) 28%, rgba(13, 16, 23, 0) 60%);
+    }
+
+    .container {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 0 18px;
+    }
+
+    /* Top Bar */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 22px;
+    }
+
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .circle-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+
+    .circle-btn:active { transform: scale(0.94); }
+
+    .yellow-dot-badge {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--yellow-dot);
+      box-shadow: 0 0 0 4px rgba(247, 213, 96, 0.28);
+    }
+
+    .brand-name {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+      color: var(--text);
+    }
+
+    .top-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Hero Header */
+    .hero-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .hero-title {
+      font-size: 27px;
+      font-weight: 800;
+      letter-spacing: -0.7px;
+      line-height: 1.18;
+      margin: 0;
+    }
+
+    .hero-pill {
+      background: var(--royal);
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 8px 15px;
+      border-radius: 999px;
+      white-space: nowrap;
+      box-shadow: 0 6px 16px rgba(43, 91, 245, 0.28);
+      margin-top: 2px;
+    }
+
+    /* 2-Column Bento Stat Cards */
+    .bento-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .bento-card {
+      border-radius: var(--radius-xl);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 146px;
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+
+    .bento-card:active { transform: scale(0.98); }
+
+    .bento-blue {
+      background: var(--periwinkle);
+      color: var(--text);
+    }
+
+    .bento-white {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+
+    .bento-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      margin-bottom: 14px;
+    }
+
+    .bento-icon.royal {
+      background: var(--royal);
+      color: #FFFFFF;
+    }
+
+    .bento-icon.soft {
+      background: var(--surface-soft);
+      color: var(--text);
+    }
+
+    .bento-val {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.6px;
+      line-height: 1.1;
+      margin-bottom: 6px;
+    }
+
+    .bento-sub {
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--text-2);
+      line-height: 1.3;
+    }
+
+    /* Diagonal-Striped Action Card */
+    .striped-card {
+      position: relative;
+      border-radius: var(--radius-xl);
+      padding: 20px;
+      background-color: var(--surface);
+      background-image: repeating-linear-gradient(
+        -45deg,
+        var(--stripe-color) 0px,
+        var(--stripe-color) 6px,
+        transparent 6px,
+        transparent 12px
+      );
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 126px;
+    }
+
+    .striped-title {
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: -0.4px;
+      margin: 0 0 4px;
+      max-width: 82%;
+    }
+
+    .striped-sub {
+      font-size: 12.5px;
+      color: var(--text-2);
+      margin: 0 0 14px;
+    }
+
+    .striped-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .soft-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--periwinkle-soft);
+      color: var(--royal);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 13px;
+      border-radius: 999px;
+    }
+
+    .royal-arrow-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: none;
+      background: var(--royal);
+      color: #FFFFFF;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      box-shadow: 0 8px 18px rgba(43, 91, 245, 0.34);
+      transition: transform 0.15s ease, opacity 0.15s ease;
+      flex-shrink: 0;
+    }
+
+    .royal-arrow-btn:active { transform: scale(0.92); }
+    .royal-arrow-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    /* Solid Royal Blue Featured Card */
+    .featured-card {
+      position: relative;
+      border-radius: var(--radius-xl);
+      padding: 20px 22px;
+      background: linear-gradient(135deg, #2B5BF5 0%, #1F4CE0 100%);
+      color: #FFFFFF;
+      box-shadow: 0 14px 30px rgba(43, 91, 245, 0.28);
+      margin-bottom: 22px;
+      cursor: pointer;
+      transition: transform 0.18s ease;
+      overflow: hidden;
+    }
+
+    .featured-card:active { transform: scale(0.985); }
+
+    .featured-card::after {
+      content: "";
+      position: absolute;
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.08);
+      top: -45px;
+      right: -35px;
+      pointer-events: none;
+    }
+
+    .featured-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      background: rgba(255, 255, 255, 0.18);
+      padding: 4px 11px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .featured-title {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.4px;
+      margin: 0 0 6px;
+    }
+
+    .featured-sub {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.85);
+      margin: 0 0 14px;
+      line-height: 1.4;
+    }
+
+    .featured-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .featured-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .f-chip {
+      font-size: 11.5px;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.16);
+      padding: 5px 10px;
+      border-radius: 999px;
+    }
+
+    .white-circle-arrow {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      color: var(--royal);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    /* Search & Filters */
+    .search-wrap {
+      position: relative;
+      margin-bottom: 12px;
+    }
+
+    .search-wrap svg {
+      position: absolute;
+      left: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-2);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      height: 46px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 0 40px 0 44px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 500;
+      outline: none;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .search-input::placeholder { color: var(--text-2); }
+
+    .search-clear {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: none;
+      background: var(--surface-soft);
+      color: var(--text-2);
+      display: none;
+      place-items: center;
+      cursor: pointer;
+    }
+
+    .search-clear.visible { display: grid; }
+
+    .pills-row {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      margin-bottom: 12px;
+      scrollbar-width: none;
+    }
+    .pills-row::-webkit-scrollbar { display: none; }
+
+    .pill-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-2);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .pill-btn.active {
+      background: var(--royal);
+      color: #FFFFFF;
+      border-color: var(--royal);
+      box-shadow: 0 4px 12px rgba(43, 91, 245, 0.25);
+    }
+
+    .list-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 4px 4px 12px;
+    }
+
+    .list-count {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-2);
+      letter-spacing: 0.3px;
+      text-transform: uppercase;
+    }
+
+    .sort-select {
+      background: transparent;
+      border: none;
+      color: var(--royal);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      outline: none;
+      cursor: pointer;
+      text-align: right;
+    }
+
+    /* School Cards */
+    .school-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 16px 18px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+
+    .school-card:active { transform: scale(0.985); }
+
+    .sc-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .sc-uni {
+      font-size: 15.5px;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+      margin: 0 0 3px;
+    }
+
+    .sc-prog {
+      font-size: 12.5px;
+      color: var(--text-2);
+      margin: 0;
+      line-height: 1.35;
+    }
+
+    .admit-badge {
+      background: var(--periwinkle-soft);
+      color: var(--royal);
+      font-size: 13px;
+      font-weight: 800;
+      padding: 6px 11px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+
+    .sc-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .tag {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .t-green { background: var(--green-soft); color: var(--green); }
+    .t-orange { background: var(--orange-soft); color: var(--orange); }
+    .t-red { background: var(--red-soft); color: var(--red); }
+    .t-blue { background: var(--periwinkle-soft); color: var(--royal); }
+    .t-neutral { background: var(--surface-soft); color: var(--text-2); }
+
+    /* Cities 2-Column Square Grid */
+    .city-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .city-square {
+      position: relative;
+      aspect-ratio: 1 / 1;
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      background: linear-gradient(135deg, #2B5BF5 0%, #11131A 100%);
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.15s ease;
+    }
+
+    .city-square:active { transform: scale(0.97); }
+
+    .city-square img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .city-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(17,19,26,0.05) 0%, rgba(17,19,26,0.22) 45%, rgba(17,19,26,0.86) 100%);
+    }
+
+    .city-score {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: rgba(17, 19, 26, 0.58);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      color: #FFFFFF;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+    }
+
+    .city-overlay {
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      bottom: 14px;
+      color: #FFFFFF;
+    }
+
+    .city-name {
+      font-size: 16.5px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+      margin: 0 0 2px;
+    }
+
+    .city-sub {
+      font-size: 11.5px;
+      color: rgba(255, 255, 255, 0.84);
+      margin: 0 0 7px;
+    }
+
+    .city-rent-pill {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    /* Fact & Log Cards */
+    .info-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 16px 18px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .info-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+
+    .info-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin: 0 0 5px;
+      letter-spacing: -0.2px;
+    }
+
+    .info-body {
+      font-size: 13px;
+      color: var(--text-2);
+      margin: 0;
+      line-height: 1.5;
+    }
+
+    .profile-strip {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 8px 12px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-2);
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .profile-strip strong {
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    /* Dynamic Simulator Card */
+    .sim-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 16px 18px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .sim-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+    }
+
+    .sim-title {
+      font-size: 14.5px;
+      font-weight: 800;
+      letter-spacing: -0.2px;
+      margin: 0 0 2px;
+    }
+
+    .sim-sub {
+      font-size: 12px;
+      color: var(--text-2);
+      margin: 0;
+    }
+
+    .sim-body {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      display: none;
+    }
+
+    .sim-body.open { display: block; }
+
+    .sim-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .sim-row:last-child { margin-bottom: 0; }
+
+    .sim-lbl {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .sim-hint {
+      font-size: 11.5px;
+      color: var(--text-2);
+      display: block;
+      margin-top: 1px;
+    }
+
+    .toggle-switch {
+      position: relative;
+      width: 46px;
+      height: 26px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background 0.2s ease;
+    }
+
+    .toggle-switch::after {
+      content: "";
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.18);
+      transition: transform 0.2s ease;
+    }
+
+    .toggle-switch.on {
+      background: var(--royal);
+      border-color: var(--royal);
+    }
+
+    .toggle-switch.on::after {
+      transform: translateX(20px);
+    }
+
+    .seg-group {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+
+    .seg-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text-2);
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 6px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .seg-btn.active {
+      background: var(--royal);
+      color: #FFFFFF;
+      border-color: var(--royal);
+    }
+
+    .delta-pill {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      margin-top: 4px;
+      display: inline-block;
+    }
+
+    .delta-up { background: var(--green-soft); color: var(--green); }
+    .delta-down { background: var(--red-soft); color: var(--red); }
+
+    .admit-col {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      flex-shrink: 0;
+    }
+
+    .news-card {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 16px 18px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow-sm);
+      transition: opacity 0.2s ease, transform 0.15s ease;
+    }
+
+    .news-card.is-read {
+      opacity: 0.62;
+    }
+
+    .news-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--royal);
+      display: inline-block;
+      margin-right: 6px;
+      vertical-align: middle;
+    }
+
+    .news-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--text-2);
+    }
+
+    /* Primary Pill Button */
+    .primary-pill-btn {
+      width: 100%;
+      height: 50px;
+      border: none;
+      border-radius: 999px;
+      background: var(--royal);
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      box-shadow: 0 8px 20px rgba(43, 91, 245, 0.28);
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+
+    .primary-pill-btn:active { transform: scale(0.98); }
+    .primary-pill-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    /* Floating Glassmorphic Pill Bottom Navigation Bar (Fluentify Signature) */
+    .floating-dock-wrap {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: calc(var(--safe-bottom) + 18px);
+      display: flex;
+      justify-content: center;
+      pointer-events: none;
+      z-index: 60;
+    }
+
+    .floating-dock {
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 9px;
+      border-radius: 999px;
+      background: var(--dock-bg);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid var(--dock-border);
+      box-shadow: 0 14px 36px rgba(43, 91, 245, 0.16);
+    }
+
+    .dock-btn {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      border: none;
+      background: var(--dock-inactive);
+      color: var(--text);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .dock-btn.active {
+      background: var(--dock-active-bg);
+      color: var(--dock-active-fg);
+      transform: scale(1.04);
+      box-shadow: 0 6px 16px rgba(17, 19, 26, 0.25);
+    }
+
+    /* Bottom Sheet Modal */
+    .sheet-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(17, 19, 26, 0.45);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 100;
+    }
+
+    .sheet-backdrop.open { display: flex; }
+
+    .sheet {
+      background: var(--sheet-bg);
+      width: 100%;
+      max-width: 640px;
+      max-height: 90vh;
+      overflow-y: auto;
+      border-radius: 30px 30px 0 0;
+      padding: 10px 18px calc(var(--safe-bottom) + 28px);
+    }
+
+    .grabber {
+      width: 40px;
+      height: 5px;
+      border-radius: 999px;
+      background: var(--text-3);
+      opacity: 0.4;
+      margin: 0 auto 14px;
+    }
+
+    .sheet-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .sheet-title {
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: -0.4px;
+      margin: 0;
+    }
+
+    .text-action-btn {
+      background: none;
+      border: none;
+      color: var(--royal);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 4px 6px;
+    }
+
+    .sheet-box {
+      background: var(--sheet-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 4px 16px;
+      margin-bottom: 14px;
+    }
+
+    .kv-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 11px 0;
+      font-size: 13.5px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .kv-row:last-child { border-bottom: none; }
+    .kv-k { color: var(--text-2); flex-shrink: 0; }
+    .kv-v { text-align: right; font-weight: 600; }
+
+    .field-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-2);
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+      margin: 12px 4px 8px;
+    }
+
+    .form-field {
+      width: 100%;
+      background: var(--sheet-card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 13px 15px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 500;
+      outline: none;
+      margin-bottom: 12px;
+    }
+
+    textarea.form-field { min-height: 86px; resize: vertical; }
+
+    /* Interactive Checklist */
+    .prog-track {
+      height: 6px;
+      background: var(--surface-soft);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+
+    .prog-fill {
+      height: 100%;
+      background: var(--royal);
+      border-radius: 999px;
+      transition: width 0.2s ease;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .check-item:last-child { border-bottom: none; }
+
+    .check-circle {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 1.8px solid var(--text-3);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      transition: all 0.15s ease;
+    }
+
+    .check-item.done .check-circle {
+      background: var(--royal);
+      border-color: var(--royal);
+      color: #FFFFFF;
+    }
+
+    .check-label {
+      font-size: 13.5px;
+      font-weight: 500;
+      line-height: 1.35;
+    }
+
+    .check-item.done .check-label {
+      color: var(--text-2);
+      text-decoration: line-through;
+    }
+
+    /* City Detail Components */
+    .city-hero {
+      position: relative;
+      height: 196px;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      background: linear-gradient(135deg, #2B5BF5 0%, #11131A 100%);
+      margin-bottom: 14px;
+    }
+
+    .city-hero img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    .city-hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(0,0,0,0) 35%, rgba(17,19,26,0.82) 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 16px;
+      color: #FFFFFF;
+    }
+
+    .demo-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .demo-card {
+      background: var(--sheet-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 11px;
+    }
+
+    .demo-lbl { font-size: 11px; color: var(--text-2); margin-bottom: 3px; }
+    .demo-val { font-size: 13px; font-weight: 700; }
+
+    .compare-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .compare-card {
+      background: var(--sheet-card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 14px;
+    }
+
+    .compare-tag { font-size: 11px; font-weight: 700; text-transform: uppercase; margin-bottom: 5px; }
+    .compare-big { font-size: 17px; font-weight: 800; letter-spacing: -0.3px; margin-bottom: 5px; }
+    .compare-desc { font-size: 12px; color: var(--text-2); line-height: 1.4; margin: 0; }
+
+    .ratings-grid {
+      background: var(--sheet-card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 14px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px 16px;
+    }
+
+    .r-head { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 5px; }
+    .r-lbl { color: var(--text-2); font-weight: 500; }
+    .r-val { font-weight: 700; }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      top: calc(var(--safe-top) + 14px);
+      left: 50%;
+      transform: translateX(-50%) translateY(-70px);
+      background: var(--text);
+      color: var(--bg);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0;
+      transition: all 0.22s ease;
+      z-index: 200;
+      pointer-events: none;
+      white-space: nowrap;
+    }
+
+    .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+
+    .empty-state {
+      text-align: center;
+      padding: 40px 16px;
+      font-size: 13.5px;
+      color: var(--text-2);
+    }
+
+    .view { display: none; }
+    .view.active { display: block; }
+
+    @media (max-width: 440px) {
+      .compare-grid, .ratings-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toast" id="toast"></div>
+
+  <div class="container">
+    <!-- Fluentify Top Bar -->
+    <header class="top-bar">
+      <div class="brand-left">
+        <button class="circle-btn" onclick="switchTab('schools')" aria-label="MasterRadar">
+          <span class="yellow-dot-badge"></span>
+        </button>
+        <span class="brand-name">MasterRadar</span>
+      </div>
+      <div class="top-right">
+        <button class="circle-btn" onclick="switchTab('news')" aria-label="Yenilikler">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+          </svg>
+        </button>
+        <button class="circle-btn" id="theme-toggle" aria-label="Tema Değiştir">
+          <svg id="theme-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- SEKME 1: OKULLAR -->
+    <section id="view-schools" class="view active">
+      <div class="hero-row">
+        <h1 class="hero-title">İtalya Yüksek Lisans<br/>2027/28.</h1>
+        <span class="hero-pill">15 Program</span>
+      </div>
+
+      <div class="profile-strip">
+        <span><strong>TEDÜ</strong> Şehir ve Bölge Planlama (%100 İng.)</span>
+        <span>•</span>
+        <span>GNO: <strong>2.59 / 4.00</strong></span>
+        <span>•</span>
+        <span><strong>240 ECTS</strong> (149 CITY, 86 Stüdyo)</span>
+      </div>
+
+      <!-- 2-Column Bento Stat Cards -->
+      <div class="bento-grid">
+        <div class="bento-card bento-blue" onclick="applyQuickFilter('green')">
+          <div class="bento-icon royal">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 6L9 17l-5-5"/>
+            </svg>
+          </div>
+          <div>
+            <div class="bento-val">4 Yeşil</div>
+            <div class="bento-sub">MOI Onaylı Okullar</div>
+          </div>
+        </div>
+        <div class="bento-card bento-white" onclick="applyQuickFilter('yellow')">
+          <div class="bento-icon soft">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9"/><path d="M12 8v4"/><path d="M12 16h.01"/>
+            </svg>
+          </div>
+          <div>
+            <div class="bento-val">6 Sarı</div>
+            <div class="bento-sub">Teyit Gerekli</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Diagonal-Striped Action Card -->
+      <div class="striped-card">
+        <div>
+          <h2 class="striped-title">Günlük Resmi Site Kontrolü</h2>
+          <p class="striped-sub" id="hero-scan-sub">Henüz tarama yapılmadı</p>
+        </div>
+        <div class="striped-bottom">
+          <span class="soft-pill" id="hero-scan-pill">Canlı Takip Hazır</span>
+          <button class="royal-arrow-btn" id="hero-scan-btn" aria-label="Şimdi Tara">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M7 17L17 7"/><path d="M7 7h10v10"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Solid Royal Blue Featured Card (IUAV Venedik) -->
+      <div class="featured-card" onclick="openSchoolSheet('iuav')">
+        <span class="featured-tag">1 Numaralı Eşleşme</span>
+        <h2 class="featured-title">IUAV Venedik — LM-48</h2>
+        <p class="featured-sub">Urban Planning for Transition • Resmi MOI Onaylı, Portfolyosuz (3 dk video)</p>
+        <div class="featured-footer">
+          <div class="featured-chips">
+            <span class="f-chip" id="featured-iuav-admit">%90 Kabul</span>
+            <span class="f-chip">0 € Ücret</span>
+            <span class="f-chip">ESU Venezia</span>
+          </div>
+          <div class="white-circle-arrow">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M7 17L17 7"/><path d="M7 7h10v10"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dinamik Kabul İhtimali Simülatörü -->
+      <div class="sim-card">
+        <div class="sim-header" id="sim-toggle-btn">
+          <div>
+            <h3 class="sim-title">Kabul İhtimali Simülatörü</h3>
+            <p class="sim-sub" id="sim-summary-text">IELTS, portfolyo ve ek belgelere göre yüzdeleri canlı güncelle</p>
+          </div>
+          <span class="soft-pill" id="sim-chevron">Aç</span>
+        </div>
+        <div class="sim-body" id="sim-body">
+          <div class="sim-row">
+            <div>
+              <span class="sim-lbl">IELTS 6.0+ / TOEFL Belgesi</span>
+              <span class="sim-hint">Açılırsa Kırmızı MOI okulları aktif olur (+64% ila +72%)</span>
+            </div>
+            <button class="toggle-switch" id="tog-ielts" aria-label="IELTS"></button>
+          </div>
+
+          <div class="sim-row" style="display:block;">
+            <span class="sim-lbl">Portfolyo Seviyesi</span>
+            <span class="sim-hint">Bologna, Parma, Ferrara, Trieste, Sapienza ve Pavia'yı etkiler</span>
+            <div class="seg-group" id="seg-portfolio">
+              <button class="seg-btn" data-val="none">Yok</button>
+              <button class="seg-btn" data-val="mid">Orta (65)</button>
+              <button class="seg-btn active" data-val="strong">Güçlü (75)</button>
+              <button class="seg-btn" data-val="top">Çok Güçlü (85+)</button>
+            </div>
+          </div>
+
+          <div class="sim-row">
+            <div>
+              <span class="sim-lbl">Güçlü CBS / GIS Projeleri (QGIS/ArcGIS)</span>
+              <span class="sim-hint">Cenova, Cagliari, Basilicata ve Palermo'da artı puan</span>
+            </div>
+            <button class="toggle-switch" id="tog-gis" aria-label="CBS GIS"></button>
+          </div>
+
+          <div class="sim-row">
+            <div>
+              <span class="sim-lbl">2 Akademik Referans Mektubu</span>
+              <span class="sim-hint">Tüm okullarda genel kabul ihtimalini artırır (+%3)</span>
+            </div>
+            <button class="toggle-switch" id="tog-refs" aria-label="Referans Mektubu"></button>
+          </div>
+
+          <div class="sim-row">
+            <div>
+              <span class="sim-lbl">B1 İtalyanca Sertifikası</span>
+              <span class="sim-hint">Bilingual / İtalyanca dostu okullarda ek avantaj (+%4)</span>
+            </div>
+            <button class="toggle-switch" id="tog-italian" aria-label="İtalyanca"></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Search, Filters & Sort -->
+      <div class="search-wrap">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
+          <circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>
+        </svg>
+        <input type="text" class="search-input" id="school-search" placeholder="Üniversite, şehir veya bölüm ara..." autocomplete="off" />
+        <button class="search-clear" id="school-search-clear" aria-label="Temizle">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+            <path d="M18 6L6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="pills-row" id="school-filters">
+        <button class="pill-btn active" data-filter="all">Tümü (15)</button>
+        <button class="pill-btn" data-filter="green">Yeşil MOI (4)</button>
+        <button class="pill-btn" data-filter="yellow">Sarı MOI (6)</button>
+        <button class="pill-btn" data-filter="red">Kırmızı / IELTS (5)</button>
+        <button class="pill-btn" data-filter="active-app">Takibimdekiler</button>
+      </div>
+
+      <div class="list-header">
+        <span class="list-count" id="school-count">15 PROGRAM</span>
+        <select class="sort-select" id="school-sort" aria-label="Sıralama">
+          <option value="default">Önerilen</option>
+          <option value="admit-desc">Kabul: Yüksekten Düşüğe</option>
+          <option value="admit-asc">Kabul: Düşükten Yükseğe</option>
+          <option value="scholar-desc">Burs: Yüksekten Düşüğe</option>
+        </select>
+      </div>
+
+      <div id="school-list"></div>
+    </section>
+
+    <!-- SEKME 2: ŞEHİRLER -->
+    <section id="view-cities" class="view">
+      <div class="hero-row">
+        <h1 class="hero-title">İtalya Şehirleri<br/>Rehberi.</h1>
+        <span class="hero-pill">14 Şehir</span>
+      </div>
+
+      <div class="search-wrap">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
+          <circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>
+        </svg>
+        <input type="text" class="search-input" id="city-search" placeholder="Şehir veya bölge ara..." autocomplete="off" />
+        <button class="search-clear" id="city-search-clear" aria-label="Temizle">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+            <path d="M18 6L6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="list-header">
+        <span class="list-count" id="city-count">14 ŞEHİR</span>
+        <select class="sort-select" id="city-sort" aria-label="Şehir Sıralama">
+          <option value="quality">Yaşam Kalitesi</option>
+          <option value="economy">Ekonomiklik</option>
+          <option value="student">Öğrenci Hayatı</option>
+          <option value="transport">Ulaşım & Konum</option>
+        </select>
+      </div>
+
+      <div class="city-grid" id="city-grid"></div>
+    </section>
+
+    <!-- SEKME 3: BURSLAR (DSU) -->
+    <section id="view-scholarships" class="view">
+      <div class="hero-row">
+        <h1 class="hero-title">Burslar & DSU<br/>Rehberi.</h1>
+        <span class="hero-pill">12 Kurum</span>
+      </div>
+
+      <!-- Dinamik Burs Simülatörü -->
+      <div class="sim-card">
+        <h3 class="sim-title" style="margin-bottom:4px;">ISEE Parificato & Gelir Uygunluğu</h3>
+        <p class="sim-sub" style="margin-bottom:10px;">Aile gelir aralığını seçerek 12 bölgesel kurumun canlı burs ihtimalini gör</p>
+        <div class="seg-group" id="seg-isee">
+          <button class="seg-btn active" data-val="low">&lt; 13.000 € (Tam Burs)</button>
+          <button class="seg-btn" data-val="mid">13.000 – 23.000 €</button>
+          <button class="seg-btn" data-val="border">23.000 – 27.000 €</button>
+          <button class="seg-btn" data-val="high">&gt; 27.000 €</button>
+        </div>
+        <div class="sim-row" style="margin-top:14px; padding-top:12px; border-top:1px solid var(--border); margin-bottom:0;">
+          <div>
+            <span class="sim-lbl">Fuori Sede (Şehir Dışı / Yurt Talebi)</span>
+            <span class="sim-hint">Türkiye'den gelen öğrenciler tam nakit + yurt kapsamına girer</span>
+          </div>
+          <button class="toggle-switch on" id="tog-fuorisede" aria-label="Fuori Sede"></button>
+        </div>
+      </div>
+
+      <!-- DSU Genel Evrak Gereksinimleri Checklist -->
+      <div class="field-label">
+        <span>DSU Zorunlu Evrak Checklist'i</span>
+        <span id="dsu-check-count" style="color:var(--royal);">0/7</span>
+      </div>
+      <div class="prog-track"><div class="prog-fill" id="dsu-check-bar" style="width:0%;"></div></div>
+      <div class="sheet-box" id="dsu-checklist" style="margin-bottom:18px;"></div>
+
+      <div class="list-header">
+        <span class="list-count" id="scholar-count">12 BÖLGESEL KURUM</span>
+        <select class="sort-select" id="scholar-sort" aria-label="Burs Sıralama">
+          <option value="prob-desc">İhtimal: Yüksekten Düşüğe</option>
+          <option value="cash-desc">Nakit: Yüksekten Düşüğe</option>
+        </select>
+      </div>
+
+      <div id="scholarship-list"></div>
+    </section>
+
+    <!-- SEKME 4: RESMİ -->
+    <section id="view-official" class="view">
+      <div class="hero-row">
+        <h1 class="hero-title">Resmi Onaylı<br/>Duyurular.</h1>
+        <button class="hero-pill" style="border:none; cursor:pointer;" id="open-add-fact">+ Bilgi Ekle</button>
+      </div>
+
+      <div class="pills-row" id="official-filters">
+        <button class="pill-btn active" data-cat="all">Tümü</button>
+        <button class="pill-btn" data-cat="MOI">MOI</button>
+        <button class="pill-btn" data-cat="Tarihler">Tarihler</button>
+        <button class="pill-btn" data-cat="GPA">GPA</button>
+        <button class="pill-btn" data-cat="Portfolyo">Portfolyo</button>
+      </div>
+
+      <div id="official-list"></div>
+    </section>
+
+    <!-- SEKME 4: YENİLİKLER -->
+    <section id="view-news" class="view">
+      <div class="hero-row">
+        <h1 class="hero-title">Yenilikler &<br/>Duyurular.</h1>
+        <button class="text-action-btn" id="mark-all-read-btn" style="margin-top:6px;">Tümünü Okundu</button>
+      </div>
+
+      <div class="striped-card" style="margin-bottom:16px;">
+        <div>
+          <h2 class="striped-title">15 Resmi Üniversite Sayfası</h2>
+          <p class="striped-sub" id="last-scan-text">Henüz tarama yapılmadı</p>
+        </div>
+        <button class="primary-pill-btn" id="scan-now-btn">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/>
+          </svg>
+          Şimdi Tara
+        </button>
+        <div id="scan-prog-wrap" style="display:none; margin-top:14px;">
+          <div class="prog-track"><div class="prog-fill" id="scan-fill" style="width:0%;"></div></div>
+          <div style="display:flex; justify-content:space-between; font-size:12px; color:var(--text-2);">
+            <span id="scan-cur">Hazırlanıyor...</span>
+            <span id="scan-pct">0%</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="pills-row" id="news-filters">
+        <button class="pill-btn active" data-ncat="all">Tümü</button>
+        <button class="pill-btn" data-ncat="Okul Duyuruları">Okul Duyuruları</button>
+        <button class="pill-btn" data-ncat="Canlı Tarama">Canlı Tarama</button>
+        <button class="pill-btn" data-ncat="Uygulama">Uygulama</button>
+      </div>
+
+      <div class="list-header">
+        <span class="list-count" id="news-count">GÜNCELLEME AKIŞI</span>
+        <button class="text-action-btn" id="clear-logs-btn" style="font-size:12px; color:var(--red);">Taramaları Temizle</button>
+      </div>
+
+      <div id="news-list"></div>
+    </section>
+  </div>
+
+  <!-- Floating Glassmorphic Pill Bottom Navigation Bar -->
+  <div class="floating-dock-wrap">
+    <nav class="floating-dock" aria-label="Ana Menü">
+      <button class="dock-btn active" data-tab="schools" title="Okullar" aria-label="Okullar">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V19a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/>
+        </svg>
+      </button>
+      <button class="dock-btn" data-tab="cities" title="Şehirler" aria-label="Şehirler">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 21s-6-5.6-6-10a6 6 0 1 1 12 0c0 4.4-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/>
+        </svg>
+      </button>
+      <button class="dock-btn" data-tab="scholarships" title="Burslar" aria-label="Burslar">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="6" width="20" height="12" rx="3"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/>
+        </svg>
+      </button>
+      <button class="dock-btn" data-tab="official" title="Resmi" aria-label="Resmi">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6l7-3z"/><path d="M9.5 12l2 2 3.5-4"/>
+        </svg>
+      </button>
+      <button class="dock-btn" data-tab="news" title="Yenilikler" aria-label="Yenilikler">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+        </svg>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Bottom Sheet: Okul Detay & Checklist -->
+  <div class="sheet-backdrop" id="school-sheet">
+    <div class="sheet">
+      <div class="grabber"></div>
+      <div class="sheet-head">
+        <h2 class="sheet-title" id="ss-title"></h2>
+        <button class="text-action-btn" id="ss-close">Bitti</button>
+      </div>
+
+      <div class="sheet-box" id="ss-details"></div>
+
+      <div class="field-label"><span>Başvuru Durumu</span></div>
+      <select class="form-field" id="ss-status">
+        <option value="Beklemede">Beklemede</option>
+        <option value="Hazırlanıyor">Hazırlanıyor</option>
+        <option value="Başvuruldu">Başvuruldu</option>
+        <option value="Kabul">Kabul</option>
+        <option value="Red">Red</option>
+      </select>
+
+      <div class="field-label">
+        <span>Başvuru Gereksinimleri</span>
+        <span id="ss-check-count" style="color:var(--royal);">0/0</span>
+      </div>
+      <div class="prog-track"><div class="prog-fill" id="ss-check-bar" style="width:0%;"></div></div>
+      <div class="sheet-box" id="ss-checklist"></div>
+
+      <div class="field-label"><span>Kişisel Not</span></div>
+      <textarea class="form-field" id="ss-note" placeholder="Bölüm koordinatörü, evrak veya tarih notu..."></textarea>
+
+      <a id="ss-link" href="#" target="_blank" rel="noopener" class="primary-pill-btn">Resmi Siteyi Aç</a>
+    </div>
+  </div>
+
+  <!-- Bottom Sheet: Şehir Detay -->
+  <div class="sheet-backdrop" id="city-sheet">
+    <div class="sheet">
+      <div class="grabber"></div>
+      <div class="sheet-head">
+        <h2 class="sheet-title" id="cs-title"></h2>
+        <button class="text-action-btn" id="cs-close">Kapat</button>
+      </div>
+      <div id="cs-body"></div>
+    </div>
+  </div>
+
+  <!-- Bottom Sheet: Yeni Resmi Bilgi -->
+  <div class="sheet-backdrop" id="fact-sheet">
+    <div class="sheet">
+      <div class="grabber"></div>
+      <div class="sheet-head">
+        <h2 class="sheet-title">Yeni Resmi Bilgi</h2>
+        <button class="text-action-btn" id="fs-close">İptal</button>
+      </div>
+
+      <div class="field-label"><span>Kategori</span></div>
+      <select class="form-field" id="fs-cat">
+        <option value="MOI">MOI</option>
+        <option value="Tarihler">Tarihler</option>
+        <option value="GPA">GPA</option>
+        <option value="Portfolyo">Portfolyo</option>
+      </select>
+
+      <div class="field-label"><span>Başlık</span></div>
+      <input type="text" class="form-field" id="fs-title" placeholder="Örn: UNIFI 2027/28 Çağrısı Açıldı" />
+
+      <div class="field-label"><span>Detay</span></div>
+      <textarea class="form-field" id="fs-body" placeholder="Kesinleşen tarih, MOI veya başvuru kuralı..."></textarea>
+
+      <button class="primary-pill-btn" id="fs-save">Kaydet</button>
+    </div>
+  </div>
+
+  <script>
+    // 1. Sarı Dairesel iOS Ana Ekran İkonu (Canvas PNG)
+    (function buildAppleIcon() {
+      try {
+        const c = document.createElement('canvas');
+        c.width = 512; c.height = 512;
+        const ctx = c.getContext('2d');
+        ctx.fillStyle = '#11131A';
+        ctx.fillRect(0, 0, 512, 512);
+        ctx.beginPath();
+        ctx.arc(256, 256, 168, 0, Math.PI * 2);
+        ctx.fillStyle = '#F7D560';
+        ctx.fill();
+        ctx.fillStyle = '#11131A';
+        ctx.beginPath();
+        ctx.moveTo(256, 178); ctx.lineTo(340, 216); ctx.lineTo(256, 254); ctx.lineTo(172, 216); ctx.closePath();
+        ctx.fill();
+        ctx.beginPath();
+        ctx.moveTo(204, 236); ctx.lineTo(204, 278);
+        ctx.quadraticCurveTo(256, 308, 308, 278);
+        ctx.lineTo(308, 236); ctx.lineTo(256, 260); ctx.closePath();
+        ctx.fill();
+        document.getElementById('apple-icon-link').href = c.toDataURL('image/png');
+      } catch (e) {}
+    })();
+
+    // 2. 15 İtalyan Yüksek Lisans Programı
+    const SCHOOLS = [
+      {
+        id: 'iuav', uni: 'Università Iuav di Venezia (IUAV)', city: 'Venedik',
+        prog: 'MS in Urban Planning for Transition (LM-48)',
+        moi: 'green', moiLabel: 'Yeşil MOI',
+        admit: '%90', admitNum: 90, scholarNum: 94, fee: '0 €',
+        scholar: '%94 (ESU Venezia ~7.600 €/yıl)',
+        scholarDate: 'Tem–Eyl 2027',
+        deadline: 'Ref. 23 Şub 2026',
+        portfolio: 'Yok, maks. 3 dk video zorunlu',
+        portfolioType: 'video',
+        url: 'https://www.iuav.it/en/didattica/lauree-magistrali/urbanistica-e-pianificazione-del-territorio'
+      },
+      {
+        id: 'unipa', uni: 'University of Palermo (UNIPA)', city: 'Palermo',
+        prog: 'MSc Spatial Planning (LM-48 R)',
+        moi: 'green', moiLabel: 'Yeşil MOI',
+        admit: '%88', admitNum: 88, scholarNum: 92, fee: '0–25 €',
+        scholar: '%92 (ERSU Palermo ~7.000 €/yıl)',
+        scholarDate: 'Haz–Tem 2027',
+        deadline: 'Ref. 15 Oca / Universitaly 4 Ağu',
+        portfolio: 'İstenmiyor',
+        portfolioType: 'none',
+        url: 'https://www.unipa.it/dipartimenti/architettura/cds/pianificazioneterritorialeurbanisticaeambientale2046'
+      },
+      {
+        id: 'unige', uni: 'University of Genoa (UNIGE)', city: 'Cenova',
+        prog: 'MSc Engineering for Natural Risk Management',
+        moi: 'green', moiLabel: 'Yeşil MOI',
+        admit: '%78', admitNum: 78, scholarNum: 90, fee: '0–30 €',
+        scholar: '%90 (ALiSEO Liguria ~7.200 €/yıl)',
+        scholarDate: 'Haz–Ağu 2027',
+        deadline: 'Ref. Şub–Mar / Universitaly 4 May–19 Haz',
+        portfolio: 'İstenmiyor',
+        portfolioType: 'none',
+        url: 'https://unige.it/en/international'
+      },
+      {
+        id: 'unibo', uni: 'University of Bologna (UNIBO)', city: 'Bologna',
+        prog: 'MSc Architecture and Creative Practices for the City and Landscape',
+        moi: 'green', moiLabel: 'Yeşil MOI (120 ECTS İng.)',
+        admit: '%58', admitNum: 58, scholarNum: 92, fee: '0–50 €',
+        scholar: '%92 (ER.GO ~7.500 €/yıl)',
+        scholarDate: 'Tem–Ağu 2027',
+        deadline: 'Ref. İlkbahar başı',
+        portfolio: 'Zorunlu PDF',
+        portfolioType: 'required',
+        url: 'https://corsi.unibo.it/2cycle/ArchitectureCreativePracticesCityLandscape'
+      },
+      {
+        id: 'unifi', uni: 'University of Florence (UNIFI)', city: 'Floransa',
+        prog: 'MSc Urban and Regional Planning and Design',
+        moi: 'yellow', moiLabel: 'Sarı MOI',
+        admit: '%78', admitNum: 78, scholarNum: 92, fee: '20 €',
+        scholar: '%92 (DSU Toscana ~7.300 €/yıl)',
+        scholarDate: 'Tem–Eyl 2027',
+        deadline: 'Ref. Oca–Mar',
+        portfolio: 'İstenmiyor',
+        portfolioType: 'none',
+        url: 'https://www.unifi.it/en/study-us/degree-programs/second-cycle-degree'
+      },
+      {
+        id: 'unibas', uni: 'University of Basilicata (UNIBAS - Matera)', city: 'Matera',
+        prog: 'MSc Landscape, Environment and Green Planning',
+        moi: 'yellow', moiLabel: 'Sarı MOI',
+        admit: '%84', admitNum: 84, scholarNum: 90, fee: '0–20 €',
+        scholar: '%90 (ARDSU ~7.000 €/yıl)',
+        scholarDate: 'Tem–Eyl 2027',
+        deadline: 'Ref. Mar–Tem',
+        portfolio: 'İstenmiyor',
+        portfolioType: 'none',
+        url: 'https://portale.unibas.it/site/home/international.html'
+      },
+      {
+        id: 'unica', uni: 'University of Cagliari (UNICA)', city: 'Cagliari',
+        prog: 'MSc Sustainable Territorial and Environmental Planning',
+        moi: 'yellow', moiLabel: 'Sarı MOI',
+        admit: '%82', admitNum: 82, scholarNum: 92, fee: '0 €',
+        scholar: '%92 (ERSU Cagliari ~7.400 €/yıl)',
+        scholarDate: 'Tem–Ağu 2027',
+        deadline: 'Ref. Mar–Tem',
+        portfolio: 'İstenmiyor',
+        portfolioType: 'none',
+        url: 'https://en.unica.it/en/education/international-students'
+      },
+      {
+        id: 'unipr', uni: 'University of Parma (UNIPR)', city: 'Parma',
+        prog: 'MSc Architecture and City Sustainability',
+        moi: 'yellow', moiLabel: 'Sarı MOI',
+        admit: '%78', admitNum: 78, scholarNum: 92, fee: '20–30 €',
+        scholar: '%92 (ER.GO ~7.500 €/yıl)',
+        scholarDate: 'Tem–Ağu 2027',
+        deadline: 'Ref. Şub–Haz',
+        portfolio: 'İstenebilir',
+        portfolioType: 'optional',
+        url: 'https://corsi.unipr.it/en'
+      },
+      {
+        id: 'unife', uni: 'University of Ferrara (UNIFE)', city: 'Ferrara',
+        prog: 'MSc Architecture and Urban Innovation',
+        moi: 'yellow', moiLabel: 'Sarı MOI',
+        admit: '%76', admitNum: 76, scholarNum: 92, fee: '15–30 €',
+        scholar: '%92 (ER.GO ~7.500 €/yıl)',
+        scholarDate: 'Tem–Ağu 2027',
+        deadline: 'Ref. Şub–Haz',
+        portfolio: 'İstenebilir',
+        portfolioType: 'optional',
+        url: 'https://www.unife.it/en'
+      },
+      {
+        id: 'units', uni: 'University of Trieste (UNITS)', city: 'Trieste',
+        prog: 'MSc Architecture – Urban and Territorial Regeneration',
+        moi: 'yellow', moiLabel: 'Sarı MOI',
+        admit: '%76', admitNum: 76, scholarNum: 92, fee: '20–30 €',
+        scholar: '%92 (ARDiS FVG ~7.400 €/yıl)',
+        scholarDate: 'Tem–Eyl 2027',
+        deadline: 'Ref. Mar–Haz',
+        portfolio: 'İstenebilir',
+        portfolioType: 'optional',
+        url: 'https://www.units.it/en'
+      },
+      {
+        id: 'unicam', uni: 'University of Camerino (UNICAM)', city: 'Camerino',
+        prog: 'MSc Design for Sustainable Urban and Landscape Regeneration',
+        moi: 'red', moiLabel: 'Kırmızı (MOI Kaldırıldı)',
+        admit: '%10', admitNum: 10, scholarNum: 92, fee: '0–20 €',
+        scholar: '%92 (ERDIS Marche ~7.200 €/yıl)',
+        scholarDate: 'Tem–Ağu 2027',
+        deadline: '2027 başı',
+        portfolio: 'Önerilir',
+        portfolioType: 'optional',
+        url: 'https://international.unicam.it/'
+      },
+      {
+        id: 'unipv', uni: 'University of Pavia (UNIPV)', city: 'Pavia',
+        prog: 'MSc Building Engineering and Architecture',
+        moi: 'red', moiLabel: 'Kırmızı (2027/28 MOI Yok)',
+        admit: '%10', admitNum: 10, scholarNum: 92, fee: '35 €',
+        scholar: '%92 (EDiSU Pavia ~7.300 €/yıl)',
+        scholarDate: 'Tem–Eyl 2027',
+        deadline: 'Dönemlik çağrılar',
+        portfolio: 'Önerilir',
+        portfolioType: 'optional',
+        url: 'https://apply.unipv.eu/'
+      },
+      {
+        id: 'sapienza-lm4', uni: 'Sapienza University of Rome (LM-4)', city: 'Roma',
+        prog: 'MSc Architecture – Urban Regeneration',
+        moi: 'red', moiLabel: 'Kırmızı (TR Hariç)',
+        admit: '%10', admitNum: 10, scholarNum: 88, fee: '10 €',
+        scholar: '%88 (DiSCo Lazio ~7.000 €/yıl)',
+        scholarDate: 'Haz–Tem 2027',
+        deadline: 'Ref. MoveIN 15 May',
+        portfolio: 'Zorunlu',
+        portfolioType: 'required',
+        url: 'https://corsidilaurea.uniroma1.it/en/corso/2025/30431/home'
+      },
+      {
+        id: 'sapienza-lm3', uni: 'Sapienza University of Rome (LM-3)', city: 'Roma',
+        prog: 'MSc Landscape Architecture',
+        moi: 'red', moiLabel: 'Kırmızı (TR Hariç)',
+        admit: '%10', admitNum: 10, scholarNum: 88, fee: '10 €',
+        scholar: '%88 (DiSCo Lazio ~7.000 €/yıl)',
+        scholarDate: 'Haz–Tem 2027',
+        deadline: 'Ref. MoveIN 15 May',
+        portfolio: 'Zorunlu/Önerilir',
+        portfolioType: 'required',
+        url: 'https://corsidilaurea.uniroma1.it/en'
+      },
+      {
+        id: 'unimi', uni: 'University of Milan – La Statale (UNIMI)', city: 'Milano',
+        prog: 'MSc Environmental Change and Global Sustainability',
+        moi: 'red', moiLabel: 'Kırmızı (MOI Yasak)',
+        admit: '%5', admitNum: 5, scholarNum: 90, fee: '30 €',
+        scholar: '%90 (DSU Lombardia ~7.300 €/yıl)',
+        scholarDate: 'Tem–Eyl 2027',
+        deadline: 'Ref. 22 Oca–30 Eki',
+        portfolio: 'İstenmiyor',
+        portfolioType: 'none',
+        url: 'https://ecgs.cdl.unimi.it/en'
+      }
+    ];
+
+    function getChecklistForSchool(s) {
+      const items = [
+        { key: 'transcript', label: 'Resmi İngilizce Transkript (240 ECTS, GNO: 2.59)' },
+        { key: 'diploma', label: 'Lisans Diploması / Mezuniyet Belgesi (İngilizce)' },
+        { key: 'cv', label: 'Europass / Akademik CV (Güncel)' },
+        { key: 'sop', label: 'Motivasyon Mektubu (Statement of Purpose)' },
+        { key: 'passport', label: 'Geçerli Pasaport Tarama (PDF)' }
+      ];
+      if (s.moi === 'green') {
+        items.push({ key: 'moi', label: 'Kaşeli/E-İmzalı %100 İngilizce MOI Belgesi (TEDÜ)' });
+      } else if (s.moi === 'yellow') {
+        items.push({ key: 'moi_confirm', label: 'Bölüm Koordinatörlüğünden 2027/28 MOI Teyidi (+%8 Kabul)' });
+        items.push({ key: 'moi', label: 'Kaşeli/E-İmzalı %100 İngilizce MOI Belgesi (TEDÜ)' });
+      } else {
+        items.push({ key: 'ielts', label: 'Resmi IELTS (5.5–6.0+) veya TOEFL Dil Belgesi' });
+      }
+      if (s.portfolioType === 'video') {
+        items.push({ key: 'video', label: 'Maks. 3 Dakikalık Motivasyon Videosu (+%4 Kabul)' });
+      } else if (s.portfolioType === 'required') {
+        items.push({ key: 'portfolio', label: 'Zorunlu Kentsel Tasarım / Mimarlık Portfolyosu (PDF)' });
+      } else if (s.portfolioType === 'optional') {
+        items.push({ key: 'portfolio', label: 'Önerilen Proje Seçkisi / Portfolyo (PDF)' });
+      }
+      items.push({ key: 'dsu', label: `Bölgesel Burs Başvurusu (${s.scholarDate})` });
+      return items;
+    }
+
+    // 3. 14 İtalyan Şehri (Doğrulanmış Gerçek Wikimedia Commons Fotoğrafları)
+    const CITIES = [
+      {
+        name: 'Venedik', region: 'Veneto', uni: 'IUAV',
+        photo: 'https://commons.wikimedia.org/wiki/Special:FilePath/Grand_Canal_Venice_Italy_(104466305).jpeg?width=800',
+        pop: '255.000', studentPop: '~30.000', climate: 'Nemli Subtropikal',
+        rent: '450 – 650 €/ay',
+        scholarName: 'ESU Venezia', scholarAnnual: '~7.600 €/yıl', scholarMonthly: '~633 €/ay',
+        scholarDate: 'Tem–Eyl 2027',
+        longDesc: 'Venedik, şehir planlama ve mimarlık öğrencileri için yaşayan bir laboratuvardır. Ada içi kiralar yüksek olduğundan öğrencilerin çoğu anakaradaki Mestre’de kalıp 10 dakikalık trenle kampüse geçer. Su yönetimi ve iklim adaptasyonu için Avrupa’nın en güçlü ortamlarındandır.',
+        quality: 4.3, economy: 2.5, student: 4.2, transport: 4.4
+      },
+      {
+        name: 'Palermo', region: 'Sicilya', uni: 'UNIPA',
+        photo: 'https://commons.wikimedia.org/wiki/Special:FilePath/Teatro_Massimo,_Palermo.jpg?width=800',
+        pop: '630.000', studentPop: '~45.000', climate: 'Sıcak Akdeniz',
+        rent: '250 – 380 €/ay',
+        scholarName: 'ERSU Palermo', scholarAnnual: '~7.000 €/yıl', scholarMonthly: '~583 €/ay',
+        scholarDate: 'Haz–Tem 2027',
+        longDesc: 'Sicilya’nın başkenti Palermo, İtalya’da bursla en rahat geçinilebilecek büyük şehirlerdendir. Yaşam maliyetleri kuzey şehirlerinin neredeyse yarısıdır. Tarihi doku ve kıyı planlaması için zengin saha sunar.',
+        quality: 3.4, economy: 4.8, student: 4.0, transport: 3.0
+      },
+      {
+        name: 'Cenova', region: 'Ligurya', uni: 'UNIGE',
+        photo: 'https://commons.wikimedia.org/wiki/Special:FilePath/Porto_antico_(Genoa).jpg?width=800',
+        pop: '560.000', studentPop: '~32.000', climate: 'Akdeniz',
+        rent: '320 – 470 €/ay',
+        scholarName: 'ALiSEO Liguria', scholarAnnual: '~7.200 €/yıl', scholarMonthly: '~600 €/ay',
+        scholarDate: 'Haz–Ağu 2027',
+        longDesc: 'Deniz ve dağlar arasına sıkışmış topografyasıyla doğal risk yönetimi ve kentsel dirençlilik için benzersizdir. Kuzey İtalya’nın en ekonomik büyük liman şehridir ve Milano’ya trenle 1.5 saat mesafededir.',
+        quality: 3.9, economy: 3.9, student: 3.9, transport: 4.0
+      },
+      {
+        name: 'Bologna', region: 'Emilia-Romagna', uni: 'UNIBO',
+        photo: 'https://commons.wikimedia.org/wiki/Special:FilePath/Due_Torri_di_Bologna_Asinelli_e_Garisenda.jpg?width=800',
+        pop: '390.000', studentPop: '~90.000', climate: 'Nemli Subtropikal',
+        rent: '480 – 680 €/ay',
+        scholarName: 'ER.GO', scholarAnnual: '~7.500 €/yıl', scholarMonthly: '~625 €/ay',
+        scholarDate: 'Tem–Ağu 2027',
+        longDesc: 'İtalya’nın 1 numaralı öğrenci şehridir. Nüfusun neredeyse dörtte biri öğrencidir. Hızlı tren kavşağı olması sayesinde tüm kuzey şehirlerine çok hızlı ulaşılır; ancak oda bulmak rekabetçidir.',
+        quality: 4.6, economy: 2.6, student: 5.0, transport: 4.9
+      },
+      {
+        name: 'Floransa', region: 'Toskana', uni: 'UNIFI',
+        photo: 'https://commons.wikimedia.org/wiki/Special:FilePath/Panorama_de_Florence.jpg?width=800',
+        pop: '365.000', studentPop: '~55.000', climate: 'Akdeniz / Ilıman',
+        rent: '500 – 700 €/ay',
+        scholarName: 'DSU Toscana', scholarAnnual: '~7.300 €/yıl', scholarMonthly: '~608 €/ay',
+        scholarDate: 'Tem–Eyl 2027',
+        longDesc: 'Rönesans şehirciliğinin merkezi Floransa, yüksek yaşam kalitesi ve güçlü uluslararası öğrenci ağıyla öne çıkar. DSU Toscana yemekhane ve yurt konusunda çok güçlüdür.',
+        quality: 4.6, economy: 2.2, student: 4.5, transport: 4.5
+      },
+      {
+        name: 'Matera', region: 'Basilicata', uni: 'UNIBAS',
+        photo: 'https://commons.wikimedia.org/wiki/Special:FilePath/Matera_la_citt%C3%A0_dei_Sassi.jpg?width=800',
+        pop: '60.000', studentPop: '~3.500', climate: 'Akdeniz / Karasal',
+        rent: '220 – 350 €/ay',
+        scholarName: 'ARDSU', scholarAnnual: '~7.000 €/yıl', scholarMonthly: '~583 €/ay',
+        scholarDate: 'Tem–Eyl 2027',
+        longDesc: 'UNESCO Dünya Mirası Sassi bölgesiyle ünlü Matera, sakin, güvenli ve İtalya’nın en ekonomik şehirlerindendir. Bursun aylık karşılığı oda kirasının neredeyse iki katına ulaşır.',
+        quality: 3.9, economy: 4.9, student: 3.1, transport: 2.6
+      },
+      {
+        name: 'Cagliari', region: 'Sardinya', uni: 'UNICA',
+        photo: 'https://commons.wikimedia.org/wiki/Special:FilePath/Panorama_Cagliari.JPG?width=800',
+        pop: '148.000', studentPop: '~25.000', climate: 'Akdeniz',
+        rent: '300 – 430 €/ay',
+        scholarName: 'ERSU Cagliari', scholarAnnual: '~7.400 €/yıl', scholarMonthly: '~616 €/ay',
+        scholarDate: 'Tem–Ağu 2027',
+        longDesc: 'Sardinya Adası’nın başkenti Cagliari, güneşli havası, Poetto Plajı ve sakin Akdeniz yaşamıyla yüksek memnuniyet sunar. ERSU Cagliari uygun öğrencilerin neredeyse tamamına burs verir.',
+        quality: 4.2, economy: 4.2, student: 3.9, transport: 3.2
+      },
+      {
+        name: 'Parma', region: 'Emilia-Romagna', uni: 'UNIPR',
+        photo: 'https://commons.wikimedia.org/wiki/Special:FilePath/Piazza_Garibaldi_a_Parma.jpg?width=800',
+        pop: '198.000', studentPop: '~30.000', climate: 'Nemli Subtropikal',
+        rent: '350 – 500 €/ay',
+        scholarName: 'ER.GO', scholarAnnual: '~7.500 €/yıl', scholarMonthly: '~625 €/ay',
+        scholarDate: 'Tem–Ağu 2027',
+        longDesc: 'İtalya’nın yaşam kalitesi endekslerinde zirveye oynayan Parma, düz topografyasıyla tam bir bisiklet şehridir. ER.GO bursuna dahil olup kiraları Bologna’dan daha makuldür.',
+        quality: 4.6, economy: 3.6, student: 4.1, transport: 4.2
+      },
+      {
+        name: 'Ferrara', region: 'Emilia-Romagna', uni: 'UNIFE',
+        photo: 'https://commons.wikimedia.org/wiki/Special:FilePath/Castello_Estense_in_Ferrara.jpg?width=800',
+        pop: '130.000', studentPop: '~25.000', climate: 'Nemli Subtropikal',
+        rent: '320 – 450 €/ay',
+        scholarName: 'ER.GO', scholarAnnual: '~7.500 €/yıl', scholarMonthly: '~625 €/ay',
+        scholarDate: 'Tem–Ağu 2027',
+        longDesc: 'Rönesans şehir planlamasının ilk modern örneklerinden Ferrara, bisiklet kültürü ve sakin atmosferiyle öne çıkar. Bologna’ya trenle sadece 30 dakika mesafededir.',
+        quality: 4.5, economy: 4.0, student: 4.0, transport: 4.1
+      },
+      {
+        name: 'Trieste', region: 'Friuli-Venezia Giulia', uni: 'UNITS',
+        photo: 'https://commons.wikimedia.org/wiki/Special:FilePath/Trieste_Piazza_Unit%C3%A0_d%27Italia.jpg?width=800',
+        pop: '200.000', studentPop: '~18.000', climate: 'Akdeniz / Rüzgarlı',
+        rent: '330 – 480 €/ay',
+        scholarName: 'ARDiS FVG', scholarAnnual: '~7.400 €/yıl', scholarMonthly: '~616 €/ay',
+        scholarDate: 'Tem–Eyl 2027',
+        longDesc: 'Adriyatik kıyısında Orta Avrupa mimarisiyle dikkat çeken Trieste, çok güvenli ve düzenli bir liman kentidir. ARDiS bölgesi İtalya’nın en zengin burs fonlarından birine sahiptir.',
+        quality: 4.7, economy: 3.8, student: 4.1, transport: 3.8
+      },
+      {
+        name: 'Camerino', region: 'Marche', uni: 'UNICAM',
+        photo: 'https://commons.wikimedia.org/wiki/Special:FilePath/Panorama_di_Camerino.jpg?width=800',
+        pop: '6.500', studentPop: '~7.000', climate: 'Karasal / Dağlık',
+        rent: '200 – 300 €/ay',
+        scholarName: 'ERDIS Marche', scholarAnnual: '~7.200 €/yıl', scholarMonthly: '~600 €/ay',
+        scholarDate: 'Tem–Ağu 2027',
+        longDesc: 'Apenin Dağları’nda kurulu Camerino, öğrenci nüfusunun yerli nüfusu geçtiği çok ekonomik bir kampüs kasabasıdır. Büyük şehirlere ulaşım otobüs aktarmaları gerektirir.',
+        quality: 3.6, economy: 5.0, student: 3.4, transport: 2.2
+      },
+      {
+        name: 'Pavia', region: 'Lombardiya', uni: 'UNIPV',
+        photo: 'https://commons.wikimedia.org/wiki/Special:FilePath/Ponte_coperto,_Pavia.jpg?width=800',
+        pop: '71.000', studentPop: '~24.000', climate: 'Nemli Subtropikal',
+        rent: '350 – 500 €/ay',
+        scholarName: 'EDiSU Pavia', scholarAnnual: '~7.300 €/yıl', scholarMonthly: '~608 €/ay',
+        scholarDate: 'Tem–Eyl 2027',
+        longDesc: 'Milano’nun sadece 25–30 dakika güneyindeki Pavia, tarihi kolej yurtları ve sakin üniversite şehri yapısıyla Milano’ya yakın ama çok daha ekonomik bir yaşam sunar.',
+        quality: 4.4, economy: 3.7, student: 4.3, transport: 4.3
+      },
+      {
+        name: 'Roma', region: 'Lazio', uni: 'Sapienza',
+        photo: 'https://commons.wikimedia.org/wiki/Special:FilePath/Colosseum_-_Rome.jpg?width=800',
+        pop: '2.750.000', studentPop: '~180.000', climate: 'Akdeniz',
+        rent: '500 – 750 €/ay',
+        scholarName: 'DiSCo Lazio', scholarAnnual: '~7.000 €/yıl', scholarMonthly: '~583 €/ay',
+        scholarDate: 'Haz–Tem 2027',
+        longDesc: 'Katmanlı kentsel tarihi ve dev akademik ekosistemiyle eşsizdir. Metropol ölçeği nedeniyle ulaşım zaman zaman aksayabilir ve merkezi oda kiraları yüksektir.',
+        quality: 4.0, economy: 2.3, student: 4.6, transport: 4.2
+      },
+      {
+        name: 'Milano', region: 'Lombardiya', uni: 'UNIMI',
+        photo: 'https://commons.wikimedia.org/wiki/Special:FilePath/Piazza_del_duomo_milano.jpg?width=800',
+        pop: '1.370.000', studentPop: '~200.000', climate: 'Nemli Subtropikal',
+        rent: '650 – 950 €/ay',
+        scholarName: 'DSU Lombardia', scholarAnnual: '~7.300 €/yıl', scholarMonthly: '~608 €/ay',
+        scholarDate: 'Tem–Eyl 2027',
+        longDesc: 'İtalya’nın tasarım ve finans başkenti Milano, en güçlü kariyer ve ulaşım ağına sahiptir. Ancak en pahalı şehir olduğu için yurt kazanmak kritik önem taşır.',
+        quality: 4.5, economy: 1.5, student: 4.7, transport: 5.0
+      }
+    ];
+
+    // 3b. 12 Bölgesel Burs Kurumu & DSU Gereklilikleri
+    const SCHOLARSHIPS = [
+      { id: 'esu-ve', name: 'ESU Venezia', region: 'Veneto', unis: 'IUAV Venedik', baseProb: 94, cashNum: 7600, cashLabel: '~7.600 €/yıl', iseeLimit: '~26.306 €', dates: 'Tem–Eyl 2027', scope: '%100 Harç Muafiyeti + Ücretsiz Yurt + Nakit + Yemekhane', renewal: '2. yıl için min. 20 CFU' },
+      { id: 'ergo', name: 'ER.GO Emilia-Romagna', region: 'Emilia-Romagna', unis: 'Bologna, Parma, Ferrara', baseProb: 92, cashNum: 7500, cashLabel: '~7.500 €/yıl', iseeLimit: '~23.626 €', dates: 'Tem–Ağu 2027', scope: '%100 Harç Muafiyeti + Yurt + Nakit Destek', renewal: '2. yıl için min. 20 CFU' },
+      { id: 'ersu-ca', name: 'ERSU Cagliari', region: 'Sardinya', unis: 'UNICA Cagliari', baseProb: 92, cashNum: 7400, cashLabel: '~7.400 €/yıl', iseeLimit: '~24.335 €', dates: 'Tem–Ağu 2027', scope: '%100 Harç Muafiyeti + Yurt + Nakit + Yemekhane', renewal: '2. yıl için min. 20 CFU' },
+      { id: 'ardis', name: 'ARDiS FVG', region: 'Friuli-Venezia Giulia', unis: 'UNITS Trieste', baseProb: 92, cashNum: 7400, cashLabel: '~7.400 €/yıl', iseeLimit: '~24.000 €', dates: 'Tem–Eyl 2027', scope: '%100 Harç Muafiyeti + Yurt + Nakit Destek', renewal: '2. yıl için min. 20 CFU' },
+      { id: 'dsu-to', name: 'DSU Toscana', region: 'Toskana', unis: 'UNIFI Floransa', baseProb: 92, cashNum: 7300, cashLabel: '~7.300 €/yıl', iseeLimit: '~25.000 €', dates: 'Tem–Eyl 2027', scope: '%100 Harç Muafiyeti + Ücretsiz Yurt + Günde 2 Öğün + Nakit', renewal: '2. yıl için min. 20 CFU' },
+      { id: 'edisu-pv', name: 'EDiSU Pavia', region: 'Lombardiya', unis: 'UNIPV Pavia', baseProb: 92, cashNum: 7300, cashLabel: '~7.300 €/yıl', iseeLimit: '~26.306 €', dates: 'Tem–Eyl 2027', scope: '%100 Harç Muafiyeti + Kolej Yurdu + Nakit', renewal: '2. yıl için min. 20 CFU' },
+      { id: 'erdis', name: 'ERDIS Marche', region: 'Marche', unis: 'UNICAM Camerino', baseProb: 92, cashNum: 7200, cashLabel: '~7.200 €/yıl', iseeLimit: '~24.335 €', dates: 'Tem–Ağu 2027', scope: '%100 Harç Muafiyeti + Yurt + Nakit Destek', renewal: '2. yıl için min. 20 CFU' },
+      { id: 'ersu-pa', name: 'ERSU Palermo', region: 'Sicilya', unis: 'UNIPA Palermo', baseProb: 92, cashNum: 7000, cashLabel: '~7.000 €/yıl', iseeLimit: '~23.000 €', dates: 'Haz–Tem 2027', scope: '%100 Harç Muafiyeti + Yurt + Günde 2 Öğün + Nakit', renewal: '2. yıl için min. 20 CFU' },
+      { id: 'dsu-lo', name: 'DSU Lombardia', region: 'Lombardiya', unis: 'UNIMI Milano', baseProb: 90, cashNum: 7300, cashLabel: '~7.300 €/yıl', iseeLimit: '~26.306 €', dates: 'Tem–Eyl 2027', scope: '%100 Harç Muafiyeti + Yurt + Nakit Destek', renewal: '2. yıl için min. 20 CFU' },
+      { id: 'aliseo', name: 'ALiSEO Liguria', region: 'Ligurya', unis: 'UNIGE Cenova', baseProb: 90, cashNum: 7200, cashLabel: '~7.200 €/yıl', iseeLimit: '~24.335 €', dates: 'Haz–Ağu 2027', scope: '%100 Harç Muafiyeti + Yurt + Nakit Burs', renewal: '2. yıl için min. 20 CFU' },
+      { id: 'ardsu', name: 'ARDSU Basilicata', region: 'Basilicata', unis: 'UNIBAS Matera', baseProb: 90, cashNum: 7000, cashLabel: '~7.000 €/yıl', iseeLimit: '~24.000 €', dates: 'Tem–Eyl 2027', scope: '%100 Harç Muafiyeti + Yurt + Nakit Burs', renewal: '2. yıl için min. 20 CFU' },
+      { id: 'disco', name: 'DiSCo Lazio', region: 'Lazio', unis: 'Sapienza Roma', baseProb: 88, cashNum: 7000, cashLabel: '~7.000 €/yıl', iseeLimit: '~26.306 €', dates: 'Haz–Tem 2027', scope: '%100 Harç Muafiyeti + Yurt/Kira Desteği + Nakit', renewal: '2. yıl için min. 20 CFU' }
+    ];
+
+    const DSU_DOCS = [
+      { key: 'nufus', label: 'Vukuatlı Aile Nüfus Kayıt Örneği (Apostilli + İtalyanca Tercüme)' },
+      { key: 'gelir', label: 'Anne & Baba Yıllık Gelir Belgesi / Maaş Bordrosu (2025/2026)' },
+      { key: 'tapu', label: 'Aile Bireyleri Tapu Kayıtları & m² Bilgisi (Varsa veya Yoksa Belgesi)' },
+      { key: 'banka', label: '31 Aralık Tarihli Banka Hesap Bakiyeleri (Tüm Aile Bireyleri)' },
+      { key: 'apostil', label: 'Tüm Belgelerin Kaymakamlık/Valilik Apostili ve Yeminli Tercümesi' },
+      { key: 'cf', label: 'Codice Fiscale Alımı & İtalya’da CAF Ofisinden ISEE Parificato' },
+      { key: 'portal', label: 'Bölgesel Burs Portalına Online Başvuru (Haziran–Eylül 2027)' }
+    ];
+
+    // 4. Kasım 2026 Resmi Onaylı Bilgiler
+    const DEFAULT_FACTS = [
+      { id: 'f1', cat: 'MOI', tone: 'green', date: 'Kasım 2026', title: 'Resmi MOI Onaylı 4 Üniversite', body: 'IUAV Venedik, Palermo (UNIPA), Cenova (UNIGE) ve Bologna (UNIBO) resmi sayfalarında MOI belgesini kabul ediyor.' },
+      { id: 'f2', cat: 'MOI', tone: 'red', date: 'Kasım 2026', title: 'MOI Kaldırılan / Hariç Tutulan 5 Program', body: 'Camerino (UNICAM), Pavia (UNIPV), Sapienza (LM-4 & LM-3) ve Milano (UNIMI) Türkiye mezunları için MOI kabul etmiyor; IELTS/TOEFL şart.' },
+      { id: 'f3', cat: 'GPA', tone: 'red', date: 'Kasım 2026', title: 'PoliMi 3.00 GPA Barajı & Profil Uyumu', body: 'Politecnico di Milano istisnasız 3.00/4.00 GPA barajı uyguluyor. Listedeki 15 okul 2.59/4.00 GNO ve 240 ECTS (149 CITY, 86 Stüdyo) ile uyumlu.' },
+      { id: 'f4', cat: 'Portfolyo', tone: 'blue', date: 'Kasım 2026', title: 'IUAV 3 Dakikalık Motivasyon Videosu', body: 'IUAV LM-48 programı PDF portfolyo istemiyor; maksimum 3 dakikalık motivasyon videosu zorunlu.' },
+      { id: 'f5', cat: 'Tarihler', tone: 'orange', date: 'Kasım 2026', title: '2027/28 İlk Çağrı Penceresi: Ocak–Mart', body: 'IUAV, UNIPA, UNIFI ve UNIGE için ilk başvuru dönemleri geçmiş yıllara göre Ocak–Mart aylarında açılıyor.' }
+    ];
+
+    // 4b. Yenilikler Zaman Akışı (Sabit Kayıtlar)
+    const STATIC_NEWS = [
+      {
+        id: 'n1',
+        cat: 'Uygulama',
+        tone: 'green',
+        date: '26 Kasım 2026',
+        title: 'Transkript Doğrulandı',
+        body: 'TEDÜ %100 İngilizce Şehir ve Bölge Planlama transkripti işlendi: 240 ECTS (149 CITY, 86 Stüdyo) ve GNO 2.59/4.00 tüm liste şartlarıyla uyumlu.'
+      },
+      {
+        id: 'n2',
+        cat: 'Uygulama',
+        tone: 'blue',
+        date: '26 Kasım 2026',
+        title: 'Yeni Özellikler (v2.0)',
+        body: 'Fluentify arayüzü, kare fotoğraflı 14 şehir rehberi, burs-kira kıyaslaması, tahmini 2027/28 DSU burs tarihleri, okul bazlı interaktif checklist ve Yenilikler ekranı eklendi.'
+      },
+      {
+        id: 'n3',
+        cat: 'Okul Duyuruları',
+        tone: 'red',
+        date: '22 Kasım 2026',
+        title: 'Kritik MOI Güncellemesi (Kırmızı Liste)',
+        body: 'Camerino (UNICAM), Pavia (UNIPV), Sapienza (LM-4 / LM-3) ve UNIMI resmi sayfalarında 2027/28 için MOI belgesinin kaldırıldığı veya yasaklandığı doğrulandı.'
+      },
+      {
+        id: 'n4',
+        cat: 'Okul Duyuruları',
+        tone: 'green',
+        date: '22 Kasım 2026',
+        title: 'Yeşil MOI Onayları',
+        body: 'IUAV Venedik, Palermo (UNIPA), Cenova (UNIGE) ve Bologna (UNIBO — 120 ECTS İngilizce) resmi MOI kabulü teyit edildi.'
+      }
+    ];
+
+    // 5. State & Persistence
+    const KEY = 'masterradar_fluentify_v1';
+    let state = {};
+    try { state = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) {}
+    state.statuses = state.statuses || {};
+    state.notes = state.notes || {};
+    state.checks = state.checks || {};
+    state.customFacts = state.customFacts || [];
+    state.hashes = state.hashes || {};
+    state.logs = state.logs || [];
+    state.readNews = state.readNews || {};
+    state.dsuChecks = state.dsuChecks || {};
+    state.profile = Object.assign({
+      ielts: false,
+      portfolio: 'strong',
+      gis: false,
+      refs: false,
+      italian: false,
+      isee: 'low',
+      fuoriSede: true
+    }, state.profile || {});
+    state.theme = state.theme || 'light';
+
+    let sFilter = 'all', sQuery = '', sSort = 'default';
+    let cQuery = '', cSort = 'quality';
+    let schSort = 'prob-desc';
+    let oCat = 'all';
+    let nFilter = 'all';
+    let activeSchoolId = null;
+
+    function computeAdmit(s) {
+      let score = s.admitNum;
+      const p = state.profile;
+      const chk = state.checks[s.id] || {};
+
+      // 1. IELTS / TOEFL etkisi
+      if (p.ielts) {
+        if (s.moi === 'red') {
+          if (s.id === 'unicam') score += 72;
+          else if (s.id === 'unipv') score += 68;
+          else if (s.id === 'sapienza-lm4') score += 64;
+          else if (s.id === 'sapienza-lm3') score += 68;
+          else if (s.id === 'unimi') score += 70;
+          else score += 65;
+        } else if (s.moi === 'yellow') {
+          score += 6;
+        } else {
+          score += 2;
+        }
+      }
+
+      // 2. Portfolyo seviyesi etkisi
+      if (s.portfolioType === 'required') {
+        if (p.portfolio === 'none') score -= 35;
+        else if (p.portfolio === 'mid') score -= 10;
+        else if (p.portfolio === 'top') score += 14;
+      } else if (s.portfolioType === 'optional') {
+        if (p.portfolio === 'none') score -= 12;
+        else if (p.portfolio === 'mid') score -= 4;
+        else if (p.portfolio === 'top') score += 8;
+      }
+
+      // 3. CBS / GIS etkisi
+      if (p.gis) {
+        if (['unige', 'unica', 'unibas'].includes(s.id)) score += 7;
+        else if (['unipa', 'unimi', 'iuav'].includes(s.id)) score += 4;
+        else score += 2;
+      }
+
+      // 4. Akademik Referans Mektubu
+      if (p.refs) score += 3;
+
+      // 5. B1 İtalyanca
+      if (p.italian) {
+        if (['units', 'unifi', 'unipr', 'unife'].includes(s.id)) score += 4;
+        else score += 2;
+      }
+
+      // 6. Okul Checklist görevleri etkisi
+      if (s.moi === 'yellow' && chk.moi_confirm) score += 8;
+      if (s.portfolioType === 'video' && chk.video) score += 4;
+      if (chk.sop && chk.cv) score += 2;
+
+      return Math.max(5, Math.min(97, Math.round(score)));
+    }
+
+    function computeScholarProb(sc) {
+      let prob = sc.baseProb;
+      const p = state.profile;
+      if (p.isee === 'mid') prob -= 6;
+      else if (p.isee === 'border') prob -= 38;
+      else if (p.isee === 'high') prob = 5;
+
+      // DSU evrak hazırlık bonusu (tümü hazırsa +3%)
+      const doneDocs = DSU_DOCS.filter(d => state.dsuChecks[d.key]).length;
+      if (p.isee !== 'high' && doneDocs >= 5) prob += 3;
+
+      return Math.max(5, Math.min(98, Math.round(prob)));
+    }
+
+    function save() {
+      try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
+    }
+
+    function toast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      setTimeout(() => el.classList.remove('show'), 2100);
+    }
+
+    function applyTheme() {
+      document.documentElement.setAttribute('data-theme', state.theme);
+      const dark = state.theme === 'dark';
+      document.getElementById('meta-theme-color').content = dark ? '#0D1017' : '#F4F6FC';
+      document.getElementById('meta-apple-status').content = dark ? 'black-translucent' : 'default';
+      document.getElementById('theme-svg').innerHTML = dark
+        ? '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/>'
+        : '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
+    }
+
+    function simpleHash(str) {
+      let h = 0;
+      for (let i = 0; i < str.length; i++) { h = ((h << 5) - h) + str.charCodeAt(i); h |= 0; }
+      return String(h);
+    }
+
+    function getCheckStats(s) {
+      const items = getChecklistForSchool(s);
+      const saved = state.checks[s.id] || {};
+      return { done: items.filter(it => saved[it.key]).length, total: items.length };
+    }
+
+    window.switchTab = function(tab) {
+      document.querySelectorAll('.dock-btn').forEach(x => x.classList.toggle('active', x.dataset.tab === tab));
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      document.getElementById('view-' + tab).classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    };
+
+    window.applyQuickFilter = function(filter) {
+      sFilter = filter;
+      document.querySelectorAll('#school-filters .pill-btn').forEach(b => b.classList.toggle('active', b.dataset.filter === filter));
+      renderSchools();
+      document.getElementById('school-filters').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    };
+
+    // RENDER TAB 1: OKULLAR
+    function renderSchools() {
+      const list = document.getElementById('school-list');
+      const q = sQuery.trim().toLowerCase();
+
+      // Featured IUAV kartındaki canlı kabul yüzdesini güncelle
+      const iuavSchool = SCHOOLS.find(x => x.id === 'iuav');
+      if (iuavSchool) {
+        const iuavPct = computeAdmit(iuavSchool);
+        const fEl = document.getElementById('featured-iuav-admit');
+        if (fEl) fEl.textContent = `%${iuavPct} Kabul`;
+      }
+
+      let items = SCHOOLS.filter(s => {
+        if (sFilter === 'active-app') {
+          if (!['Hazırlanıyor', 'Başvuruldu', 'Kabul'].includes(state.statuses[s.id])) return false;
+        } else if (sFilter !== 'all' && s.moi !== sFilter) return false;
+        if (q) return `${s.uni} ${s.city} ${s.prog} ${s.scholar}`.toLowerCase().includes(q);
+        return true;
+      });
+
+      if (sSort === 'admit-desc') items = [...items].sort((a, b) => computeAdmit(b) - computeAdmit(a));
+      else if (sSort === 'admit-asc') items = [...items].sort((a, b) => computeAdmit(a) - computeAdmit(b));
+      else if (sSort === 'scholar-desc') items = [...items].sort((a, b) => b.scholarNum - a.scholarNum);
+
+      document.getElementById('school-count').textContent = `${items.length} PROGRAM`;
+
+      if (!items.length) {
+        list.innerHTML = '<div class="empty-state">Kriterlere uyan okul bulunamadı.</div>';
+        return;
+      }
+
+      list.innerHTML = items.map(s => {
+        const moiCls = s.moi === 'green' ? 't-green' : s.moi === 'yellow' ? 't-orange' : 't-red';
+        const st = state.statuses[s.id];
+        const chk = getCheckStats(s);
+        const chkCls = chk.done === chk.total ? 't-green' : chk.done > 0 ? 't-blue' : 't-neutral';
+        const livePct = computeAdmit(s);
+        const diff = livePct - s.admitNum;
+        const diffHtml = diff > 0
+          ? `<span class="delta-pill delta-up">+${diff}%</span>`
+          : diff < 0
+            ? `<span class="delta-pill delta-down">${diff}%</span>`
+            : '';
+        return `
+          <article class="school-card" onclick="openSchoolSheet('${s.id}')">
+            <div class="sc-top">
+              <div style="min-width:0;">
+                <h3 class="sc-uni">${s.uni}</h3>
+                <p class="sc-prog">${s.prog}</p>
+              </div>
+              <div class="admit-col">
+                <span class="admit-badge">%${livePct}</span>
+                ${diffHtml}
+              </div>
+            </div>
+            <div class="sc-badges">
+              <span class="tag ${moiCls}">${s.moiLabel}</span>
+              <span class="tag t-neutral">${s.city} • ${s.fee}</span>
+              <span class="tag ${chkCls}">${chk.done}/${chk.total} Görev</span>
+              ${st && st !== 'Beklemede' ? `<span class="tag t-blue">${st}</span>` : ''}
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // RENDER TAB 2: ŞEHİRLER
+    function renderCities() {
+      const grid = document.getElementById('city-grid');
+      const q = cQuery.trim().toLowerCase();
+      let items = CITIES.filter(c => !q || `${c.name} ${c.region} ${c.uni}`.toLowerCase().includes(q));
+
+      if (cSort === 'quality') items = [...items].sort((a, b) => b.quality - a.quality);
+      else if (cSort === 'economy') items = [...items].sort((a, b) => b.economy - a.economy);
+      else if (cSort === 'student') items = [...items].sort((a, b) => b.student - a.student);
+      else if (cSort === 'transport') items = [...items].sort((a, b) => b.transport - a.transport);
+
+      document.getElementById('city-count').textContent = `${items.length} ŞEHİR`;
+
+      if (!items.length) {
+        grid.innerHTML = '<div class="empty-state" style="grid-column:1/-1;">Şehir bulunamadı.</div>';
+        return;
+      }
+
+      grid.innerHTML = items.map(c => {
+        const avg = ((c.quality + c.economy + c.student + c.transport) / 4).toFixed(1);
+        return `
+          <article class="city-square" onclick="openCitySheet('${c.name}')">
+            <img src="${c.photo}" alt="${c.name}" loading="lazy" onerror="this.style.display='none'" />
+            <div class="city-scrim"></div>
+            <span class="city-score">${avg} / 5</span>
+            <div class="city-overlay">
+              <h3 class="city-name">${c.name}</h3>
+              <p class="city-sub">${c.region} • ${c.uni}</p>
+              <span class="city-rent-pill">${c.rent}</span>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // RENDER TAB 3: BURSLAR (DSU)
+    function renderScholarships() {
+      const done = DSU_DOCS.filter(d => state.dsuChecks[d.key]).length;
+      const pct = Math.round((done / DSU_DOCS.length) * 100);
+      document.getElementById('dsu-check-count').textContent = `${done}/${DSU_DOCS.length}`;
+      document.getElementById('dsu-check-bar').style.width = pct + '%';
+
+      document.getElementById('dsu-checklist').innerHTML = DSU_DOCS.map(d => {
+        const isDone = !!state.dsuChecks[d.key];
+        return `
+          <div class="check-item ${isDone ? 'done' : ''}" onclick="toggleDsuCheck('${d.key}')">
+            <span class="check-circle">
+              ${isDone ? '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>' : ''}
+            </span>
+            <span class="check-label">${d.label}</span>
+          </div>
+        `;
+      }).join('');
+
+      let list = [...SCHOLARSHIPS];
+      if (schSort === 'prob-desc') list.sort((a, b) => computeScholarProb(b) - computeScholarProb(a));
+      else if (schSort === 'cash-desc') list.sort((a, b) => b.cashNum - a.cashNum);
+
+      document.getElementById('scholar-count').textContent = `${list.length} BÖLGESEL KURUM`;
+      const isFuori = state.profile.fuoriSede;
+
+      document.getElementById('scholarship-list').innerHTML = list.map(sc => {
+        const liveProb = computeScholarProb(sc);
+        const diff = liveProb - sc.baseProb;
+        const diffHtml = diff > 0
+          ? `<span class="delta-pill delta-up">+${diff}%</span>`
+          : diff < 0
+            ? `<span class="delta-pill delta-down">${diff}%</span>`
+            : '';
+        const cashDisplay = isFuori ? sc.cashLabel : `~${Math.round(sc.cashNum * 0.55).toLocaleString('tr-TR')} €/yıl (Yurtsuz)`;
+        return `
+          <article class="info-card">
+            <div class="sc-top" style="margin-bottom:6px;">
+              <div>
+                <h3 class="sc-uni">${sc.name}</h3>
+                <p class="sc-prog">${sc.region} • ${sc.unis}</p>
+              </div>
+              <div class="admit-col">
+                <span class="admit-badge">%${liveProb}</span>
+                ${diffHtml}
+              </div>
+            </div>
+            <div class="sc-badges" style="margin-bottom:10px;">
+              <span class="tag t-green">${cashDisplay}</span>
+              <span class="tag t-blue">Tarih: ${sc.dates}</span>
+              <span class="tag t-neutral">ISEE Üst Sınır: ${sc.iseeLimit}</span>
+            </div>
+            <p class="info-body" style="margin-bottom:4px;"><strong>Kapsam:</strong> ${sc.scope}</p>
+            <p class="info-body"><strong>Yenileme Şartı:</strong> ${sc.renewal}</p>
+          </article>
+        `;
+      }).join('');
+    }
+
+    window.toggleDsuCheck = function(key) {
+      state.dsuChecks[key] = !state.dsuChecks[key];
+      save();
+      renderScholarships();
+    };
+
+    function syncSimulatorUI() {
+      const p = state.profile;
+      document.getElementById('tog-ielts').classList.toggle('on', p.ielts);
+      document.getElementById('tog-gis').classList.toggle('on', p.gis);
+      document.getElementById('tog-refs').classList.toggle('on', p.refs);
+      document.getElementById('tog-italian').classList.toggle('on', p.italian);
+      document.getElementById('tog-fuorisede').classList.toggle('on', p.fuoriSede);
+
+      document.querySelectorAll('#seg-portfolio .seg-btn').forEach(b => b.classList.toggle('active', b.dataset.val === p.portfolio));
+      document.querySelectorAll('#seg-isee .seg-btn').forEach(b => b.classList.toggle('active', b.dataset.val === p.isee));
+
+      const activeMods = [];
+      if (p.ielts) activeMods.push('IELTS 6.0+');
+      if (p.portfolio !== 'strong') activeMods.push('Portfolyo: ' + ({ none: 'Yok', mid: '65', top: '85+' }[p.portfolio]));
+      if (p.gis) activeMods.push('CBS/GIS');
+      if (p.refs) activeMods.push('Referans');
+      if (p.italian) activeMods.push('B1 İtalyanca');
+
+      document.getElementById('sim-summary-text').textContent = activeMods.length
+        ? 'Aktif etkiler: ' + activeMods.join(' • ')
+        : 'IELTS, portfolyo ve ek belgelere göre yüzdeleri canlı güncelle';
+    }
+
+    // RENDER TAB 4: RESMİ
+    function renderOfficial() {
+      const el = document.getElementById('official-list');
+      const allFacts = [...state.customFacts, ...DEFAULT_FACTS];
+      const filtered = oCat === 'all' ? allFacts : allFacts.filter(f => f.cat === oCat);
+
+      if (!filtered.length) {
+        el.innerHTML = '<div class="empty-state">Bu kategoride resmi bilgi bulunamadı.</div>';
+        return;
+      }
+
+      el.innerHTML = filtered.map(f => {
+        const cls = f.tone === 'green' ? 't-green' : f.tone === 'red' ? 't-red' : f.tone === 'orange' ? 't-orange' : 't-blue';
+        return `
+          <article class="info-card">
+            <div class="info-head">
+              <span class="tag ${cls}">${f.cat}</span>
+              <div style="display:flex; align-items:center; gap:8px;">
+                <span style="font-size:12px; color:var(--text-2);">${f.date}</span>
+                ${f.custom ? `<button class="text-action-btn" style="font-size:12px; color:var(--red); padding:0;" onclick="deleteFact('${f.id}')">Sil</button>` : ''}
+              </div>
+            </div>
+            <h3 class="info-title">${f.title}</h3>
+            <p class="info-body">${f.body}</p>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // RENDER TAB 5: YENİLİKLER & TARAMA
+    function updateScanLabels() {
+      const lastEl = document.getElementById('last-scan-text');
+      const heroSub = document.getElementById('hero-scan-sub');
+      const heroPill = document.getElementById('hero-scan-pill');
+      if (!state.lastScan) {
+        if (lastEl) lastEl.textContent = 'Henüz tarama yapılmadı';
+        if (heroSub) heroSub.textContent = 'Henüz tarama yapılmadı';
+        if (heroPill) heroPill.textContent = 'Canlı Takip Hazır';
+        return;
+      }
+      const d = new Date(state.lastScan).toLocaleString('tr-TR', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' });
+      if (lastEl) lastEl.textContent = 'Son kontrol: ' + d;
+      if (heroSub) heroSub.textContent = 'Son kontrol: ' + d;
+      if (heroPill) heroPill.textContent = 'Güncel';
+    }
+
+    window.toggleNewsRead = function(id) {
+      state.readNews[id] = !state.readNews[id];
+      save();
+      renderNews();
+    };
+
+    function renderNews() {
+      const el = document.getElementById('news-list');
+      const scanItems = state.logs.map((l, idx) => ({
+        id: l.id || ('log_' + idx + '_' + l.time),
+        cat: 'Canlı Tarama',
+        tone: l.type === 'changed' ? 'green' : l.type === 'error' ? 'red' : 'blue',
+        date: l.time,
+        title: `${l.uni} — ${l.title}`,
+        body: l.desc
+      }));
+      const all = [...scanItems, ...STATIC_NEWS];
+      const filtered = nFilter === 'all' ? all : all.filter(n => n.cat === nFilter);
+
+      const unread = filtered.filter(n => !state.readNews[n.id]).length;
+      document.getElementById('news-count').textContent = `${filtered.length} KAYIT • ${unread} OKUNMADI`;
+
+      if (!filtered.length) {
+        el.innerHTML = '<div class="empty-state">Bu kategoride yenilik veya tarama kaydı yok.</div>';
+        return;
+      }
+
+      el.innerHTML = filtered.map(n => {
+        const isRead = !!state.readNews[n.id];
+        const cls = n.tone === 'green' ? 't-green' : n.tone === 'red' ? 't-red' : n.tone === 'orange' ? 't-orange' : 't-blue';
+        return `
+          <article class="news-card ${isRead ? 'is-read' : ''}">
+            <div class="info-head">
+              <span class="tag ${cls}">${n.cat}</span>
+              <span style="font-size:12px; color:var(--text-2);">${n.date}</span>
+            </div>
+            <h3 class="info-title">${!isRead ? '<span class="news-dot"></span>' : ''}${n.title}</h3>
+            <p class="info-body">${n.body}</p>
+            <div class="news-actions">
+              <span>${isRead ? 'Okundu' : 'Yeni'}</span>
+              <button class="text-action-btn" style="font-size:12px; padding:0;" onclick="toggleNewsRead('${n.id}')">${isRead ? 'Okunmadı İşaretle' : 'Okundu İşaretle'}</button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function renderSchoolChecklist(s) {
+      const items = getChecklistForSchool(s);
+      const saved = state.checks[s.id] || {};
+      const done = items.filter(it => saved[it.key]).length;
+      const pct = Math.round((done / items.length) * 100);
+
+      document.getElementById('ss-check-count').textContent = `${done}/${items.length}`;
+      document.getElementById('ss-check-bar').style.width = pct + '%';
+
+      document.getElementById('ss-checklist').innerHTML = items.map(it => {
+        const isDone = !!saved[it.key];
+        return `
+          <div class="check-item ${isDone ? 'done' : ''}" onclick="toggleCheck('${s.id}', '${it.key}')">
+            <span class="check-circle">
+              ${isDone ? '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>' : ''}
+            </span>
+            <span class="check-label">${it.label}</span>
+          </div>
+        `;
+      }).join('');
+    }
+
+    window.toggleCheck = function(schoolId, itemKey) {
+      if (!state.checks[schoolId]) state.checks[schoolId] = {};
+      state.checks[schoolId][itemKey] = !state.checks[schoolId][itemKey];
+      save();
+      const s = SCHOOLS.find(x => x.id === schoolId);
+      if (s) renderSchoolChecklist(s);
+      renderSchools();
+    };
+
+    window.openSchoolSheet = function(id) {
+      const s = SCHOOLS.find(x => x.id === id);
+      if (!s) return;
+      activeSchoolId = id;
+      const livePct = computeAdmit(s);
+      const diff = livePct - s.admitNum;
+      const diffStr = diff > 0 ? ` (+${diff}%)` : diff < 0 ? ` (${diff}%)` : '';
+      document.getElementById('ss-title').textContent = s.uni;
+      document.getElementById('ss-details').innerHTML = `
+        <div class="kv-row"><span class="kv-k">Program</span><span class="kv-v">${s.prog}</span></div>
+        <div class="kv-row"><span class="kv-k">MOI Durumu</span><span class="kv-v">${s.moiLabel}</span></div>
+        <div class="kv-row"><span class="kv-k">Canlı Kabul İhtimali</span><span class="kv-v" style="color:var(--royal);">%${livePct}${diffStr}</span></div>
+        <div class="kv-row"><span class="kv-k">Burs</span><span class="kv-v">${s.scholar}</span></div>
+        <div class="kv-row"><span class="kv-k">Tahmini Burs Başvurusu</span><span class="kv-v">${s.scholarDate}</span></div>
+        <div class="kv-row"><span class="kv-k">Başvuru Ücreti</span><span class="kv-v">${s.fee}</span></div>
+        <div class="kv-row"><span class="kv-k">Tarih</span><span class="kv-v">${s.deadline}</span></div>
+        <div class="kv-row"><span class="kv-k">Portfolyo</span><span class="kv-v">${s.portfolio}</span></div>
+      `;
+      document.getElementById('ss-status').value = state.statuses[id] || 'Beklemede';
+      document.getElementById('ss-note').value = state.notes[id] || '';
+      document.getElementById('ss-link').href = s.url;
+      renderSchoolChecklist(s);
+      document.getElementById('school-sheet').classList.add('open');
+    };
+
+    function closeSchoolSheet() {
+      if (activeSchoolId) {
+        state.statuses[activeSchoolId] = document.getElementById('ss-status').value;
+        state.notes[activeSchoolId] = document.getElementById('ss-note').value;
+        save();
+        renderSchools();
+      }
+      document.getElementById('school-sheet').classList.remove('open');
+    }
+
+    // CITY BOTTOM SHEET
+    window.openCitySheet = function(cityName) {
+      const c = CITIES.find(x => x.name === cityName);
+      if (!c) return;
+      document.getElementById('cs-title').textContent = c.name;
+
+      const barColor = v => v >= 4 ? 'var(--royal)' : v >= 3 ? 'var(--orange)' : 'var(--red)';
+      const bar = (lbl, val) => `
+        <div>
+          <div class="r-head"><span class="r-lbl">${lbl}</span><span class="r-val">${val.toFixed(1)} / 5</span></div>
+          <div class="prog-track" style="margin-bottom:0;"><div class="prog-fill" style="width:${(val/5)*100}%; background:${barColor(val)};"></div></div>
+        </div>
+      `;
+
+      document.getElementById('cs-body').innerHTML = `
+        <div class="city-hero">
+          <img src="${c.photo}" alt="${c.name}" onerror="this.style.display='none'" />
+          <div class="city-hero-overlay">
+            <div style="font-size:12px; opacity:0.86;">${c.region} • ${c.uni}</div>
+            <div style="font-size:22px; font-weight:800; letter-spacing:-0.4px;">${c.name}</div>
+          </div>
+        </div>
+
+        <div class="demo-grid">
+          <div class="demo-card"><div class="demo-lbl">Genel Nüfus</div><div class="demo-val">${c.pop}</div></div>
+          <div class="demo-card"><div class="demo-lbl">Öğrenci Nüfusu</div><div class="demo-val">${c.studentPop}</div></div>
+          <div class="demo-card"><div class="demo-lbl">İklim</div><div class="demo-val">${c.climate}</div></div>
+        </div>
+
+        <div class="field-label"><span>Burs & Kira Kıyaslaması</span></div>
+        <div class="compare-grid">
+          <div class="compare-card">
+            <div class="compare-tag" style="color:var(--green);">${c.scholarName}</div>
+            <div class="compare-big">${c.scholarMonthly}</div>
+            <p class="compare-desc">Yıllık ${c.scholarAnnual} + harç muafiyeti + yurt/yemekhane.</p>
+            <p class="compare-desc" style="margin-top:6px; color:var(--text); font-weight:700;">Tahmini Başvuru: ${c.scholarDate}</p>
+          </div>
+          <div class="compare-card">
+            <div class="compare-tag" style="color:var(--orange);">Ortalama Oda Kirası</div>
+            <div class="compare-big">${c.rent}</div>
+            <p class="compare-desc">Kampüse makul mesafede tek kişilik öğrenci odası ortalaması.</p>
+          </div>
+        </div>
+
+        <div class="field-label"><span>Şehir Rehberi</span></div>
+        <div class="info-card" style="margin-bottom:12px;">
+          <p class="info-body" style="color:var(--text);">${c.longDesc}</p>
+        </div>
+
+        <div class="field-label"><span>5 Üzerinden Değerlendirme</span></div>
+        <div class="ratings-grid">
+          ${bar('Yaşam Kalitesi', c.quality)}
+          ${bar('Ekonomiklik', c.economy)}
+          ${bar('Öğrenci Hayatı', c.student)}
+          ${bar('Ulaşım & Konum', c.transport)}
+        </div>
+      `;
+      document.getElementById('city-sheet').classList.add('open');
+    };
+
+    window.deleteFact = function(id) {
+      state.customFacts = state.customFacts.filter(f => f.id !== id);
+      save();
+      renderOfficial();
+      toast('Kayıt silindi');
+    };
+
+    // CANLI TARAMA
+    async function runScan() {
+      const btn = document.getElementById('scan-now-btn');
+      const heroBtn = document.getElementById('hero-scan-btn');
+      const heroPill = document.getElementById('hero-scan-pill');
+      const wrap = document.getElementById('scan-prog-wrap');
+      const fill = document.getElementById('scan-fill');
+      const cur = document.getElementById('scan-cur');
+      const pctEl = document.getElementById('scan-pct');
+
+      btn.disabled = true;
+      heroBtn.disabled = true;
+      btn.textContent = 'Taranıyor...';
+      heroPill.textContent = 'Taranıyor...';
+      wrap.style.display = 'block';
+      fill.style.width = '0%';
+
+      const nowStr = new Date().toLocaleString('tr-TR', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' });
+      let changed = 0;
+
+      for (let i = 0; i < SCHOOLS.length; i++) {
+        const s = SCHOOLS[i];
+        const pct = Math.round(((i + 1) / SCHOOLS.length) * 100);
+        cur.textContent = s.uni;
+        pctEl.textContent = pct + '%';
+        fill.style.width = pct + '%';
+        heroPill.textContent = `Taranıyor %${pct}`;
+
+        try {
+          const ctrl = new AbortController();
+          const t = setTimeout(() => ctrl.abort(), 9000);
+          const res = await fetch('https://api.allorigins.win/get?url=' + encodeURIComponent(s.url), { signal: ctrl.signal });
+          clearTimeout(t);
+          if (!res.ok) throw new Error('HTTP');
+          const data = await res.json();
+          const text = (data.contents || '').replace(/<script[\s\S]*?<\/script>/gi, '').replace(/<style[\s\S]*?<\/style>/gi, '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+          const hash = simpleHash(text.slice(0, 12000));
+          const has2027 = /2027\s*[\/\-]\s*20?28|2027\/28/i.test(text);
+
+          if (!state.hashes[s.id]) {
+            state.hashes[s.id] = hash;
+            state.logs.unshift({ id: 'log_' + Date.now() + '_' + i, uni: s.uni, time: nowStr, type: has2027 ? 'changed' : 'info', title: has2027 ? '2027/28 İfadesi Bulundu' : 'İlk Kayıt Alındı', desc: has2027 ? 'Sayfada 2027/28 akademik yılına dair metin var.' : 'Değişiklik takibi başlatıldı.' });
+          } else if (state.hashes[s.id] !== hash) {
+            state.hashes[s.id] = hash;
+            changed++;
+            state.logs.unshift({ id: 'log_' + Date.now() + '_' + i, uni: s.uni, time: nowStr, type: 'changed', title: has2027 ? 'Değişiklik + 2027/28' : 'Sayfa İçeriği Değişti', desc: 'Önceki taramaya göre güncelleme tespit edildi.' });
+          }
+        } catch (e) {
+          state.logs.unshift({ id: 'log_' + Date.now() + '_' + i, uni: s.uni, time: nowStr, type: 'error', title: 'Erişim Engellendi', desc: 'Üniversite sunucusu taramayı reddetti; manuel kontrol gerekebilir.' });
+        }
+      }
+
+      state.lastScan = Date.now();
+      state.logs = state.logs.slice(0, 100);
+      save();
+      updateScanLabels();
+      renderNews();
+
+      btn.disabled = false;
+      heroBtn.disabled = false;
+      heroPill.textContent = changed > 0 ? `${changed} Yeni Güncelleme` : 'Güncel';
+      btn.innerHTML = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg> Şimdi Tara';
+      setTimeout(() => { wrap.style.display = 'none'; }, 700);
+      toast(changed > 0 ? `${changed} okulda değişiklik bulundu` : 'Tarama tamamlandı');
+    }
+
+    // EVENT LISTENERS
+    const sInput = document.getElementById('school-search');
+    const sClear = document.getElementById('school-search-clear');
+    sInput.addEventListener('input', () => { sQuery = sInput.value; sClear.classList.toggle('visible', sQuery.length > 0); renderSchools(); });
+    sClear.onclick = () => { sInput.value = ''; sQuery = ''; sClear.classList.remove('visible'); renderSchools(); };
+
+    document.querySelectorAll('#school-filters .pill-btn').forEach(b => {
+      b.onclick = () => {
+        document.querySelectorAll('#school-filters .pill-btn').forEach(x => x.classList.remove('active'));
+        b.classList.add('active');
+        sFilter = b.dataset.filter;
+        renderSchools();
+      };
+    });
+    document.getElementById('school-sort').onchange = e => { sSort = e.target.value; renderSchools(); };
+
+    const cInput = document.getElementById('city-search');
+    const cClear = document.getElementById('city-search-clear');
+    cInput.addEventListener('input', () => { cQuery = cInput.value; cClear.classList.toggle('visible', cQuery.length > 0); renderCities(); });
+    cClear.onclick = () => { cInput.value = ''; cQuery = ''; cClear.classList.remove('visible'); renderCities(); };
+    document.getElementById('city-sort').onchange = e => { cSort = e.target.value; renderCities(); };
+
+    document.querySelectorAll('#official-filters .pill-btn').forEach(b => {
+      b.onclick = () => {
+        document.querySelectorAll('#official-filters .pill-btn').forEach(x => x.classList.remove('active'));
+        b.classList.add('active');
+        oCat = b.dataset.cat;
+        renderOfficial();
+      };
+    });
+
+    document.querySelectorAll('#news-filters .pill-btn').forEach(b => {
+      b.onclick = () => {
+        document.querySelectorAll('#news-filters .pill-btn').forEach(x => x.classList.remove('active'));
+        b.classList.add('active');
+        nFilter = b.dataset.ncat;
+        renderNews();
+      };
+    });
+
+    document.getElementById('mark-all-read-btn').onclick = () => {
+      STATIC_NEWS.forEach(n => { state.readNews[n.id] = true; });
+      state.logs.forEach((l, idx) => { state.readNews[l.id || ('log_' + idx + '_' + l.time)] = true; });
+      save();
+      renderNews();
+      toast('Tümü okundu işaretlendi');
+    };
+
+    document.querySelectorAll('.dock-btn').forEach(b => {
+      b.onclick = () => switchTab(b.dataset.tab);
+    });
+
+    document.getElementById('theme-toggle').onclick = () => {
+      state.theme = state.theme === 'dark' ? 'light' : 'dark';
+      save();
+      applyTheme();
+    };
+
+    document.getElementById('ss-close').onclick = closeSchoolSheet;
+    document.getElementById('school-sheet').onclick = e => { if (e.target.id === 'school-sheet') closeSchoolSheet(); };
+
+    document.getElementById('cs-close').onclick = () => document.getElementById('city-sheet').classList.remove('open');
+    document.getElementById('city-sheet').onclick = e => { if (e.target.id === 'city-sheet') document.getElementById('city-sheet').classList.remove('open'); };
+
+    document.getElementById('open-add-fact').onclick = () => {
+      document.getElementById('fs-title').value = '';
+      document.getElementById('fs-body').value = '';
+      document.getElementById('fact-sheet').classList.add('open');
+    };
+    document.getElementById('fs-close').onclick = () => document.getElementById('fact-sheet').classList.remove('open');
+    document.getElementById('fact-sheet').onclick = e => { if (e.target.id === 'fact-sheet') document.getElementById('fact-sheet').classList.remove('open'); };
+    document.getElementById('fs-save').onclick = () => {
+      const cat = document.getElementById('fs-cat').value;
+      const title = document.getElementById('fs-title').value.trim();
+      const body = document.getElementById('fs-body').value.trim();
+      if (!title || !body) { toast('Başlık ve detay gir'); return; }
+      const date = new Date().toLocaleDateString('tr-TR', { day: '2-digit', month: 'short', year: 'numeric' });
+      state.customFacts.unshift({
+        id: 'cf_' + Date.now(), cat, title, body, date, custom: true,
+        tone: cat === 'MOI' ? 'green' : cat === 'GPA' ? 'red' : cat === 'Tarihler' ? 'orange' : 'blue'
+      });
+      save();
+      renderOfficial();
+      document.getElementById('fact-sheet').classList.remove('open');
+      toast('Kaydedildi');
+    };
+
+    document.getElementById('scan-now-btn').onclick = runScan;
+    document.getElementById('hero-scan-btn').onclick = runScan;
+    document.getElementById('clear-logs-btn').onclick = () => { state.logs = []; save(); renderNews(); toast('Tarama kayıtları temizlendi'); };
+
+    // Simülatör & Burslar Event Listeners
+    document.getElementById('sim-toggle-btn').onclick = () => {
+      const body = document.getElementById('sim-body');
+      const isOpen = body.classList.toggle('open');
+      document.getElementById('sim-chevron').textContent = isOpen ? 'Gizle' : 'Aç';
+    };
+
+    ['ielts', 'gis', 'refs', 'italian'].forEach(key => {
+      document.getElementById('tog-' + key).onclick = () => {
+        state.profile[key] = !state.profile[key];
+        save();
+        syncSimulatorUI();
+        renderSchools();
+      };
+    });
+
+    document.querySelectorAll('#seg-portfolio .seg-btn').forEach(b => {
+      b.onclick = () => {
+        state.profile.portfolio = b.dataset.val;
+        save();
+        syncSimulatorUI();
+        renderSchools();
+      };
+    });
+
+    document.querySelectorAll('#seg-isee .seg-btn').forEach(b => {
+      b.onclick = () => {
+        state.profile.isee = b.dataset.val;
+        save();
+        syncSimulatorUI();
+        renderScholarships();
+      };
+    });
+
+    document.getElementById('tog-fuorisede').onclick = () => {
+      state.profile.fuoriSede = !state.profile.fuoriSede;
+      save();
+      syncSimulatorUI();
+      renderScholarships();
+    };
+
+    document.getElementById('scholar-sort').onchange = e => {
+      schSort = e.target.value;
+      renderScholarships();
+    };
+
+    // BAŞLAT
+    applyTheme();
+    syncSimulatorUI();
+    updateScanLabels();
+    renderSchools();
+    renderCities();
+    renderScholarships();
+    renderOfficial();
+    renderNews();
+  </script>
+</body>
+</html>
